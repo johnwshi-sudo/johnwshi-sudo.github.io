@@ -35,7 +35,7 @@ a { color: inherit; }
 .thread path {
   fill: none;
   stroke: var(--line);
-  stroke-width: 1.5;
+  stroke-width: 1.6;
   stroke-linecap: round;
 }
 
@@ -192,15 +192,33 @@ dialog[open] { animation: rise .3s ease; }
 .story-btn span { display: inline-block; transition: transform .2s; }
 .story-btn:hover { border-color: var(--line); }
 .story-btn:hover span { transform: translateX(3px); }
+/* Round headshot: a soft tea-green disc sits behind, slightly offset,
+   and a thin ring traces the photo with a small gap */
 .portrait {
   all: unset; cursor: pointer;
-  position: relative; aspect-ratio: 4 / 5; width: 100%;
-  border-radius: 6px; overflow: hidden;
-  background: var(--tea); border: 1px solid var(--tea-mid);
+  position: relative; aspect-ratio: 1; width: 100%; max-width: 280px; justify-self: center;
+  border-radius: 50%;
   display: grid; place-items: center;
   color: var(--muted); font-size: 13px; letter-spacing: .06em; text-transform: uppercase;
+  background: var(--tea);
 }
-.portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.portrait::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: var(--tea-mid);
+  transform: translate(14px, 12px);
+  z-index: -1;
+  transition: transform .35s ease;
+}
+.portrait::after {
+  content: ""; position: absolute; inset: -9px; border-radius: 50%;
+  border: 1px solid var(--line);
+  pointer-events: none;
+}
+.portrait img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  border-radius: 50%; object-fit: cover; object-position: 50% 38%;
+}
+.portrait:hover::before { transform: translate(8px, 7px); }
 .portrait:focus-visible { outline: 2px solid var(--line); outline-offset: 3px; }
 
 /* ---------- Detail view extras ---------- */
@@ -224,7 +242,7 @@ dialog[open] { animation: rise .3s ease; }
 
 @media (max-width: 760px) {
   .intro { grid-template-columns: 1fr; gap: 40px; }
-  .portrait { max-width: 260px; order: -1; }
+  .portrait { max-width: 220px; order: -1; justify-self: start; margin: 10px 0 0 10px; }
 }
 
 /* ---------- Detail page ---------- */

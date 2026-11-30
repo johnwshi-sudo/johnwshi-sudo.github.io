@@ -7,7 +7,8 @@
 // id:       short name used in the page link, no spaces
 // tagline:  the short line on top of the card (award, event, employer)
 // title:    name of the project or experience
-// blurb:    1-2 sentences shown on the card
+// blurb:    the short line shown on the card
+// summary:  optional longer intro on the detail page (falls back to blurb)
 // image:    cover photo, e.g. "images/lab.jpg" ("" shows an empty box)
 // facts:    small label/value pairs at the top of the detail page (dates go here)
 // links:    buttons on the detail page
@@ -42,8 +43,9 @@ const CONTENT = {
     {
       id: "invest-detroit",
       tagline: "U-M Business+Tech AI Sprint · Client project",
-      title: "Underwriting Assistant for Invest Detroit",
-      blurb: "Software that turns a borrower’s financial documents into a draft Investment Summary in minutes instead of about 17 days.",
+      title: "Underwriting Assistant for Invest Detroit™",
+      blurb: "Software that analyzes client financials for Invest Detroit™.",
+      summary: "Software that turns a borrower’s financial documents into a draft Investment Summary in minutes instead of about 17 days.",
       image: "images/invest-detroit-summary.jpg",
       facts: [
         ["When", "Oct – Nov 2026"],
@@ -104,65 +106,73 @@ const CONTENT = {
     },
 
     {
-      id: "asterion",
-      tagline: "JacHacks hackathon · Team of four",
-      title: "Asterion: Drug Discovery Software",
-      blurb: "A drug-discovery workspace that proposes candidate molecules and shows the evidence and edits behind each one.",
-      image: "images/asterion.png",
+      id: "alginate-beads",
+      tagline: "Research with Respect · Team of five",
+      title: "Synthesis of Customized Alginate Beads",
+      blurb: "Synthesis & analysis of consumer alginate beads.",
+      summary: "Edible-style alginate beads that release flavor, vitamins and electrolytes into a water bottle, so you choose your dose by how many beads you add.",
+      image: "images/alginate-2.jpg",
+      video: "images/alginate.mp4",
       facts: [
-        ["When", "Sep 2026"],
-        ["Event", "JacHacks a2Tech"],
-        ["My role", "Team lead"],
-        ["Built with", "Jac, RDKit, KEGG and DGIdb APIs"],
-      ],
-      links: [
-        { label: "Devpost", url: "https://devpost.com/software/asterion" },
-        { label: "GitHub", url: "https://github.com/dkimjy/ASTERION/tree/main/Drug-Discoverry-daniel" },
+        ["When", "Sep 2026 – Present"],
+        ["Team", "Mialie Arbelius, Lily Chang, Finn Moore, Luca Pannozzo, John Shi"],
+        ["Methods", "Alginate gelation, spectrophotometry, ImageJ"],
+        ["Product name", "Sipple™: your drink, your dose"],
       ],
       sections: [
         {
-          h: "The idea",
+          h: "The problem",
           body: [
-            "A database search returns biological records, and a scoring tool returns a number, but neither shows how a candidate molecule was derived or what evidence shaped it. Asterion puts those steps in one workspace: start with a biological target and a seed molecule, look at the pathway and drug–gene evidence, then follow a visible chain of molecular edits.",
+            "People who flavor or supplement their drinks get little control over flavor strength or dose. Pre-mixed drinks lock you into one formula and create a lot of single-use plastic, and juggling several separate pills leads to pill fatigue. Our team, Research with Respect, set out to fold flavor, vitamins and electrolytes into small beads you drop into a 500 mL bottle of water. Want a stronger drink? Add more beads.",
           ],
         },
         {
-          h: "How it works",
+          h: "The chemistry",
+          body: [
+            "Sodium alginate is a cheap, non-toxic polymer from brown algae. When a drop of it hits a calcium solution, calcium ions crosslink the alginate chains (the “egg-box” model) and the drop instantly gels into a bead. Anything mixed into the alginate gets trapped inside, then slowly diffuses back out once the bead sits in water. Curing time, alginate concentration and calcium concentration all change how fast that happens.",
+            "Our beads carried vitamin B12, vitamin D, glucose, salt and blue raspberry flavoring. We mixed 3% sodium alginate with the flavoring solution at a 2:1 ratio (2% alginate, 33% flavoring) and dripped it through a 14-gauge needle into 2% calcium chloride containing the same 33% flavoring, so the beads wouldn’t be diluted while they cured.",
+          ],
+        },
+        {
+          h: "What we did in Phase 1",
           body: [
             { list: [
-              "Pulls target and pathway context from KEGG and drug–gene interaction records from DGIdb",
-              "RDKit validates the seed molecule, applies predefined reaction rules to generate valid analogs, and calculates molecular weight, LogP, and hydrogen-bond donors and acceptors",
-              "Candidates are screened with Lipinski’s rule of 5 and shown as a lineage, with the edit behind each generation",
-              "Each candidate has a 3D ball-and-stick model you can rotate and zoom",
-              "Targets, evidence and candidates are nodes in a Jac graph, and a Jac walker traverses it and records its route",
+              "Lab 1: made the flavoring solution and the first prototype beads",
+              "Lab 2: remade the beads with FD&C Blue 2 dye and built a standard curve (A = 0.236x + 0.0307) by serially diluting the dye to convert absorbance into concentration",
+              "Lab 3: ran a diffusion study, with three beads in 1.5 mL of water for 2.5 to 15 minutes, in triplicate, for beads cured 5, 10 and 15 minutes",
+              "Measured bead size in ImageJ: the blue beads averaged 0.344 cm across, with a volume of about 0.038 mL",
             ] },
-            "Refinement is bounded: up to four improving rounds, stopping early when no valid or better molecule is found.",
+            "I co-authored the 20-page Phase 1 report and the Phase 2 proposal.",
           ],
         },
         {
           h: "What went wrong and how we fixed it",
           body: [
             { list: [
-              "Biological names don’t map cleanly to database records. KEGG and DGIdb returned different kinds of matches, nothing, or errors, so we handled incomplete responses and showed where each piece of evidence came from.",
-              "A reaction rule can suggest a molecule RDKit can’t sanitize or build in 3D. We validate every proposed molecule, throw out invalid and duplicate ones, and stop when nothing better can be found.",
-              "It’s easy to overstate results. A drug-like property profile isn’t proof a molecule binds its target, so the app presents the rule-of-5 screen and score as early filters, not evidence that a molecule works.",
+              "Vitamin B12 turned our first beads pale pink, too faint for the spectrophotometer to read, and the solution lost its smell after a week, so we suspected spoilage. We remade everything with FD&C Blue 2 dye so the release could actually be measured.",
+              "Vitamin D didn’t dissolve, which risked leaving solids in the liquid that could throw off readings.",
+              "The 15-minute beads released the most dye, the opposite of what we expected. We traced it to curing times overlapping: beads started curing as soon as they were dropped, long before the timer started. For Phase 2, we drop a set number of beads first and then start the timer, separating a new group every 30 seconds.",
+              "Most absorbance readings fell below 0.2, where the spectrophotometer is unreliable. Phase 2 uses 20 beads in 5 mL of water to keep readings between 0.2 and 0.8.",
+              "Rinsing cuvettes with tap water between trials likely left water behind and diluted samples. We flagged it as a source of error to remove.",
             ] },
           ],
         },
         {
-          h: "Leading the team",
+          h: "Phase 2",
           body: [
-            "We built it in about 16 hours. I taught teammates GitHub, VS Code and agentic coding, then split the work into the interface, a live network-activity display, and debugging so we could merge everything in time.",
+            "We’re making the beads edible by switching to food-grade sodium alginate and calcium lactate gluconate, aiming for a texture like tapioca boba. We’re also testing drip speed (0.5 to 0.7 mL/min) and stirring (none, 100 and 150 rpm) to make the beads rounder and more consistent, and calculating how many beads it takes to reach a target flavor in 500 mL of water.",
           ],
         },
       ],
+      gallery: [{ src: "images/alginate-1.jpg", caption: "Finished beads drying" }],
     },
 
     {
       id: "minesweeper",
       tagline: "2nd Place, VergeSci Science Fair Winner",
       title: "Mini Minesweeper on Arduino",
-      blurb: "A fully playable Minesweeper built from scratch in C++ for an Arduino Uno, with a joystick, a button and a 240×240 display.",
+      blurb: "240×240 pixel playable Arduino Minesweeper.",
+      summary: "A fully playable Minesweeper built from scratch in C++ for an Arduino Uno, with a joystick, a button and a 240×240 display.",
       image: "images/minesweeper-midgame.jpg",
       video: "images/minesweeper-demo.mp4",
       facts: [
@@ -242,130 +252,11 @@ const CONTENT = {
     },
 
     {
-      id: "ultrasonic-detector",
-      tagline: "Arduino electronics build",
-      title: "Detector Using an Ultrasonic Sensor",
-      blurb: "A detector built on an Arduino Uno around an ultrasonic distance sensor.",
-      image: "images/ultrasonic.jpg",
-      video: "images/ultrasonic-1.mp4",
-      facts: [
-        ["Built with", "Arduino Uno, ultrasonic sensor, breadboard"],
-      ],
-      sections: [
-        { h: "Overview", body: ["Write-up coming soon."] },
-      ],
-      gallery: [{ video: "images/ultrasonic-2.mp4", caption: "Another test run" }],
-    },
-
-    {
-      id: "alginate-beads",
-      tagline: "Research with Respect · Team of five",
-      title: "Synthesis of Customized Alginate Beads",
-      blurb: "Edible-style alginate beads that release flavor, vitamins and electrolytes into a water bottle, so you choose your dose by how many beads you add.",
-      image: "images/alginate-2.jpg",
-      video: "images/alginate.mp4",
-      facts: [
-        ["When", "Sep 2026 – Present"],
-        ["Team", "Mialie Arbelius, Lily Chang, Finn Moore, Luca Pannozzo, John Shi"],
-        ["Methods", "Alginate gelation, spectrophotometry, ImageJ"],
-        ["Product name", "Sipple™: your drink, your dose"],
-      ],
-      sections: [
-        {
-          h: "The problem",
-          body: [
-            "People who flavor or supplement their drinks get little control over flavor strength or dose. Pre-mixed drinks lock you into one formula and create a lot of single-use plastic, and juggling several separate pills leads to pill fatigue. Our team, Research with Respect, set out to fold flavor, vitamins and electrolytes into small beads you drop into a 500 mL bottle of water. Want a stronger drink? Add more beads.",
-          ],
-        },
-        {
-          h: "The chemistry",
-          body: [
-            "Sodium alginate is a cheap, non-toxic polymer from brown algae. When a drop of it hits a calcium solution, calcium ions crosslink the alginate chains (the “egg-box” model) and the drop instantly gels into a bead. Anything mixed into the alginate gets trapped inside, then slowly diffuses back out once the bead sits in water. Curing time, alginate concentration and calcium concentration all change how fast that happens.",
-            "Our beads carried vitamin B12, vitamin D, glucose, salt and blue raspberry flavoring. We mixed 3% sodium alginate with the flavoring solution at a 2:1 ratio (2% alginate, 33% flavoring) and dripped it through a 14-gauge needle into 2% calcium chloride containing the same 33% flavoring, so the beads wouldn’t be diluted while they cured.",
-          ],
-        },
-        {
-          h: "What we did in Phase 1",
-          body: [
-            { list: [
-              "Lab 1: made the flavoring solution and the first prototype beads",
-              "Lab 2: remade the beads with FD&C Blue 2 dye and built a standard curve (A = 0.236x + 0.0307) by serially diluting the dye to convert absorbance into concentration",
-              "Lab 3: ran a diffusion study, with three beads in 1.5 mL of water for 2.5 to 15 minutes, in triplicate, for beads cured 5, 10 and 15 minutes",
-              "Measured bead size in ImageJ: the blue beads averaged 0.344 cm across, with a volume of about 0.038 mL",
-            ] },
-            "I co-authored the 20-page Phase 1 report and the Phase 2 proposal.",
-          ],
-        },
-        {
-          h: "What went wrong and how we fixed it",
-          body: [
-            { list: [
-              "Vitamin B12 turned our first beads pale pink, too faint for the spectrophotometer to read, and the solution lost its smell after a week, so we suspected spoilage. We remade everything with FD&C Blue 2 dye so the release could actually be measured.",
-              "Vitamin D didn’t dissolve, which risked leaving solids in the liquid that could throw off readings.",
-              "The 15-minute beads released the most dye, the opposite of what we expected. We traced it to curing times overlapping: beads started curing as soon as they were dropped, long before the timer started. For Phase 2, we drop a set number of beads first and then start the timer, separating a new group every 30 seconds.",
-              "Most absorbance readings fell below 0.2, where the spectrophotometer is unreliable. Phase 2 uses 20 beads in 5 mL of water to keep readings between 0.2 and 0.8.",
-              "Rinsing cuvettes with tap water between trials likely left water behind and diluted samples. We flagged it as a source of error to remove.",
-            ] },
-          ],
-        },
-        {
-          h: "Phase 2",
-          body: [
-            "We’re making the beads edible by switching to food-grade sodium alginate and calcium lactate gluconate, aiming for a texture like tapioca boba. We’re also testing drip speed (0.5 to 0.7 mL/min) and stirring (none, 100 and 150 rpm) to make the beads rounder and more consistent, and calculating how many beads it takes to reach a target flavor in 500 mL of water.",
-          ],
-        },
-      ],
-      gallery: [{ src: "images/alginate-1.jpg", caption: "Finished beads drying" }],
-    },
-
-    {
-      id: "spectrophotometer",
-      tagline: "Independent build",
-      title: "Prism Spectrophotometer",
-      blurb: "A homemade prism spectrophotometer, built because I couldn’t safely run chemistry at home but could still measure it.",
-      image: "images/spectro-setup.jpg",
-      facts: [
-        ["When", "Jul 2025 – Sep 2026"],
-        ["Type", "Independent project"],
-        ["Built with", "CAD, 3D printing, glass prism"],
-      ],
-      models: [
-        { src: "models/upper-channel.stl", label: "Upper channel (5.2 in)" },
-        { src: "models/base-channel.stl", label: "Base channel (0.8 in)" },
-        { src: "models/slit.stl", label: "Slit" },
-      ],
-      sections: [
-        {
-          h: "Why I built it",
-          body: [
-            "After one reaction got me hooked on chemistry, I wanted to experiment at home, but that wasn’t safe. So I built an instrument that measures chemistry instead. A spectrophotometer splits light into its wavelengths so you can see what a sample absorbs.",
-          ],
-        },
-        {
-          h: "How it works",
-          body: [
-            "Light from the source passes through a 0.5 mm slit, gets collimated into a straight beam, and then hits a glass prism that spreads it into a visible spectrum.",
-          ],
-        },
-        {
-          h: "What went wrong and how I fixed it",
-          body: [
-            "Getting a clean spectrum came down to optical alignment. I went through paper-tube collimators first, then designed a light housing in CAD, and tried several different light sources until the dispersion was clear.",
-          ],
-        },
-        {
-          h: "The 3D-printed parts",
-          body: ["These are the actual CAD files for the housing. Drag to rotate them."],
-        },
-      ],
-      gallery: [{ src: "images/spectro-housing.jpg", caption: "Printed housing with the slit" }],
-    },
-
-    {
       id: "unknown-chemicals",
       tagline: "Qualitative wet-lab analysis",
       title: "Identifying Unknown Chemicals",
-      blurb: "Identified 3 of 4 unknown solids from a pool of 40 candidates using only qualitative wet-lab tests.",
+      blurb: "Identification of 4 unknown chemicals out of 40 candidates.",
+      summary: "Identified 3 of 4 unknown solids from a pool of 40 candidates using only qualitative wet-lab tests.",
       image: "images/unknown-flame-tests.jpg",
       facts: [
         ["When", "Mar – Apr 2025"],
@@ -405,10 +296,111 @@ const CONTENT = {
     },
 
     {
+      id: "asterion",
+      tagline: "JacHacks hackathon · Team of four",
+      title: "Asterion: Drug Discovery Software",
+      blurb: "Drug discovery software.",
+      summary: "A drug-discovery workspace that proposes candidate molecules and shows the evidence and edits behind each one.",
+      image: "images/asterion.png",
+      facts: [
+        ["When", "Sep 2026"],
+        ["Event", "JacHacks a2Tech"],
+        ["My role", "Team lead"],
+        ["Built with", "Jac, RDKit, KEGG and DGIdb APIs"],
+      ],
+      links: [
+        { label: "Devpost", url: "https://devpost.com/software/asterion" },
+        { label: "GitHub", url: "https://github.com/dkimjy/ASTERION/tree/main/Drug-Discoverry-daniel" },
+      ],
+      sections: [
+        {
+          h: "The idea",
+          body: [
+            "A database search returns biological records, and a scoring tool returns a number, but neither shows how a candidate molecule was derived or what evidence shaped it. Asterion puts those steps in one workspace: start with a biological target and a seed molecule, look at the pathway and drug–gene evidence, then follow a visible chain of molecular edits.",
+          ],
+        },
+        {
+          h: "How it works",
+          body: [
+            { list: [
+              "Pulls target and pathway context from KEGG and drug–gene interaction records from DGIdb",
+              "RDKit validates the seed molecule, applies predefined reaction rules to generate valid analogs, and calculates molecular weight, LogP, and hydrogen-bond donors and acceptors",
+              "Candidates are screened with Lipinski’s rule of 5 and shown as a lineage, with the edit behind each generation",
+              "Each candidate has a 3D ball-and-stick model you can rotate and zoom",
+              "Targets, evidence and candidates are nodes in a Jac graph, and a Jac walker traverses it and records its route",
+            ] },
+            "Refinement is bounded: up to four improving rounds, stopping early when no valid or better molecule is found.",
+          ],
+        },
+        {
+          h: "What went wrong and how we fixed it",
+          body: [
+            { list: [
+              "Biological names don’t map cleanly to database records. KEGG and DGIdb returned different kinds of matches, nothing, or errors, so we handled incomplete responses and showed where each piece of evidence came from.",
+              "A reaction rule can suggest a molecule RDKit can’t sanitize or build in 3D. We validate every proposed molecule, throw out invalid and duplicate ones, and stop when nothing better can be found.",
+              "It’s easy to overstate results. A drug-like property profile isn’t proof a molecule binds its target, so the app presents the rule-of-5 screen and score as early filters, not evidence that a molecule works.",
+            ] },
+          ],
+        },
+        {
+          h: "Leading the team",
+          body: [
+            "We built it in about 16 hours. I taught teammates GitHub, VS Code and agentic coding, then split the work into the interface, a live network-activity display, and debugging so we could merge everything in time.",
+          ],
+        },
+      ],
+    },
+
+    {
+      id: "spectrophotometer",
+      tagline: "Independent build · In progress",
+      title: "Prism Spectrophotometer",
+      blurb: "Homemade spectrophotometer instrument using a prism.",
+      summary: "A homemade prism spectrophotometer, built because I couldn’t safely run chemistry at home but could still measure it.",
+      image: "images/spectro-setup.jpg",
+      facts: [
+        ["When", "Jul 2025 – Sep 2026"],
+        ["Type", "Independent project"],
+        ["Built with", "CAD, 3D printing, glass prism"],
+      ],
+      models: [
+        { src: "models/upper-channel.stl", label: "Upper channel (5.2 in)" },
+        { src: "models/base-channel.stl", label: "Base channel (0.8 in)" },
+        { src: "models/slit.stl", label: "Slit" },
+      ],
+      sections: [
+        {
+          h: "Why I built it",
+          body: [
+            "After one reaction got me hooked on chemistry, I wanted to experiment at home, but that wasn’t safe. So I built an instrument that measures chemistry instead. A spectrophotometer splits light into its wavelengths so you can see what a sample absorbs.",
+          ],
+        },
+        {
+          h: "How it works",
+          body: [
+            "Light from the source passes through a 0.5 mm slit, gets collimated into a straight beam, and then hits a glass prism that spreads it into a visible spectrum.",
+          ],
+        },
+        {
+          h: "What went wrong and how I fixed it",
+          body: [
+            "Getting a clean spectrum came down to optical alignment. I went through paper-tube collimators first, then designed a light housing in CAD, and tried several different light sources until the dispersion was clear.",
+          ],
+        },
+        {
+          h: "The 3D-printed parts",
+          body: ["These are the actual CAD files for the housing. Drag to rotate them."],
+        },
+      ],
+      gallery: [{ src: "images/spectro-housing.jpg", caption: "Printed housing with the slit" }],
+    },
+
+    {
       id: "cheme-car",
       tagline: "U-M ChemE Car Team · Stopping subteam",
       title: "ChemE Car",
-      blurb: "Timing chemical reactions precisely enough to tell a car exactly when to stop.",
+      blurb: "Gathering chameleon time-based reaction data.",
+      summary: "Timing chemical reactions precisely enough to tell a car exactly when to stop.",
       image: "",
       facts: [
         ["When", "Sep 2026 – Present"],
@@ -454,7 +446,8 @@ const CONTENT = {
       id: "collins-lab",
       tagline: "Michigan Medicine · Lab Assistant",
       title: "Collins Lab",
-      blurb: "Keeping a working HIV research lab running safely, from biosafety to inventory.",
+      blurb: "Autoclave, manage lab shipping, restock, prepare LB batches.",
+      summary: "Keeping a working HIV research lab running safely, from biosafety to inventory.",
       image: "images/collins-lab.jpg",
       facts: [
         ["When", "Oct 2026 – Present"],
@@ -478,7 +471,8 @@ const CONTENT = {
       id: "bu-lab",
       tagline: "Boston University · Research Assistant",
       title: "AI Computer Vision Lab",
-      blurb: "Turned a Windows-only MRI research tool into a web app and wrote the guide new researchers learn it from.",
+      blurb: "Ported MRI segmentation software and wrote user guides.",
+      summary: "Turned a Windows-only MRI research tool into a web app and wrote the guide new researchers learn it from.",
       image: "images/bu-lab.jpg",
       facts: [
         ["When", "Jun – Aug 2026"],
@@ -525,7 +519,8 @@ const CONTENT = {
       id: "mandarin-books",
       tagline: "Leadership · Head proofreader and publisher",
       title: "Mandarin Translation Book Initiative",
-      blurb: "Translated and published 15 curriculum books for elementary students learning in a new language.",
+      blurb: "Translated 15 books for foreign elementary school students.",
+      summary: "Translated and published 15 curriculum books for elementary students learning in a new language.",
       image: "",
       facts: [
         ["When", "Jan – Apr 2025"],
@@ -583,12 +578,11 @@ const CONTENT = {
   ],
 
   hobbies: [
-    { id: "basketball", tagline: "Hobby", title: "Basketball", image: "", blurb: "A line about how and where you play.", sections: [{ h: "", body: ["Write a few sentences here."] }] },
-    { id: "weightlifting", tagline: "Hobby", title: "Weightlifting", image: "", blurb: "A line about your training.", sections: [{ h: "", body: ["Write a few sentences here."] }] },
-    { id: "climbing", tagline: "Hobby", title: "Rock Climbing", image: "", blurb: "A line about climbing.", sections: [{ h: "", body: ["Write a few sentences here."] }] },
-    { id: "skiing", tagline: "Hobby", title: "Skiing", image: "", blurb: "A line about skiing.", sections: [{ h: "", body: ["Write a few sentences here."] }] },
-    { id: "piano", tagline: "Hobby", title: "Piano", image: "", blurb: "A line about playing piano.", sections: [{ h: "", body: ["Write a few sentences here."] }] },
-    { id: "food", tagline: "Hobby · on Beli", title: "Food Blogging", image: "", blurb: "A line about the places you rate.", sections: [{ h: "", body: ["Write a few sentences here."] }] },
-    { id: "electronics", tagline: "Hobby", title: "DIY Electronics", image: "", blurb: "A line about what you like to build.", sections: [{ h: "", body: ["Write a few sentences here."] }] },
+    { id: "basketball", tagline: "Hobby", title: "Basketball", image: "", blurb: "Recreationally with friends." },
+    { id: "weightlifting", tagline: "Hobby", title: "Weightlifting", image: "", blurb: "5 years. Love coaching my peers." },
+    { id: "climbing", tagline: "Hobby", title: "Rock Climbing", image: "", blurb: "Relatively new. Best climb is a V4." },
+    { id: "skiing", tagline: "Hobby", title: "Skiing", image: "", blurb: "Every winter, still trying to get my first black diamond." },
+    { id: "piano", tagline: "Hobby", title: "Piano", image: "", blurb: "Returning after 2 years, playing songs I enjoy." },
+    { id: "food", tagline: "Hobby · on Beli", title: "Food Blogging", image: "", blurb: "Ranked over 90 restaurants and top 5% in Copenhagen on Beli." },
   ],
 };

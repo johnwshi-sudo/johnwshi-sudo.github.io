@@ -36,7 +36,7 @@
   $("back").textContent = group ? `← ${groups.find((g) => g[0] === group)[1]}` : "← Home";
   $("item-tagline").textContent = item.tagline || "";
   $("item-title").textContent = item.title;
-  $("item-blurb").textContent = item.blurb || "";
+  $("item-blurb").textContent = item.summary || item.blurb || "";
 
   // Facts (dates, role, tools)
   const facts = $("item-facts");
@@ -106,16 +106,25 @@
 
   // Video and gallery
   const media = $("item-media");
+  // Hide a video whose file isn't uploaded yet instead of showing a broken player
+  const dropIfMissing = (v, box) => v.addEventListener("error", () => {
+    box.remove();
+    if (!media.children.length) media.remove();
+  });
   if (item.video) {
     const v = el("video");
-    v.src = item.video; v.controls = true; v.muted = true; v.playsInline = true; v.preload = "metadata";
+    v.controls = true; v.muted = true; v.playsInline = true; v.preload = "metadata";
+    dropIfMissing(v, v);
+    v.src = item.video;
     media.appendChild(v);
   }
   (item.gallery || []).forEach((g) => {
     const fig = el("figure");
     if (g.video) {
       const v = el("video");
-      v.src = g.video; v.controls = true; v.muted = true; v.playsInline = true; v.preload = "metadata";
+      v.controls = true; v.muted = true; v.playsInline = true; v.preload = "metadata";
+      dropIfMissing(v, fig);
+      v.src = g.video;
       fig.appendChild(v);
     } else {
       const img = el("img"); img.src = g.src; img.alt = g.caption || ""; img.loading = "lazy";
