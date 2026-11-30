@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>John Shi</title>
+  <meta name="description" content="John Shi, chemical engineering student at the University of Michigan. Projects, research, and experience.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- The curved line that draws itself as you scroll -->
+  <svg class="thread" id="thread" aria-hidden="true"><path id="thread-path"/></svg>
+
+  <header class="site-header">
+    <a class="logo" href="#top">John Shi</a>
+    <nav>
+      <a href="#projects">Projects</a>
+      <a href="#experiences">Experience</a>
+      <a href="#hobbies">Hobbies</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="intro">
+      <div class="intro-text">
+        <p class="eyebrow">Chemical Engineering · University of Michigan · Class of 2030</p>
+        <h1>John Shi</h1>
+        <p class="lede">A rambunctious and energetic engineer who loves learning about the intricacies of molecules and the impact of pharmaceutical sciences for the human good.</p>
+        <a class="story-btn" href="item.html?id=story">My story <span aria-hidden="true">→</span></a>
+      </div>
+      <!-- Your photo: save it as images/me.jpg -->
+      <a class="portrait" href="item.html?id=story" aria-label="Read my story">
+        <img src="images/me.jpg" alt="John Shi" onerror="this.remove()">
+        <span>Your photo</span>
+      </a>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="section-head">
+        <span class="num">01</span>
+        <h2>Projects</h2>
+      </div>
+      <div class="grid" data-list="projects"></div>
+    </section>
+
+    <section id="experiences" class="section">
+      <div class="section-head">
+        <span class="num">02</span>
+        <h2>Experience</h2>
+      </div>
+      <div class="grid" data-list="experiences"></div>
+    </section>
+
+    <section id="hobbies" class="section">
+      <div class="section-head">
+        <span class="num">03</span>
+        <h2>Hobbies</h2>
+      </div>
+      <div class="grid" data-list="hobbies"></div>
+    </section>
+
+    <section id="contact" class="section contact">
+      <div class="section-head">
+        <span class="num">04</span>
+        <h2>Contact</h2>
+      </div>
+      <p class="lede">I’m always happy to talk about research, projects, or anything chemistry. The best way to reach me is email.</p>
+      <ul class="links">
+        <li><a href="mailto:jshishi@umich.edu">jshishi@umich.edu</a></li>
+        <li><a href="http://linkedin.com/in/johnshi-/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/johnwshi-sudo" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="resume.pdf" target="_blank">Résumé (PDF)</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>© <span id="year"></span> John Shi</span>
+  </footer>
+
+  
+
+  <script src="content.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>John Shi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body class="item-page">
+  <svg class="thread" id="thread" aria-hidden="true"><path id="thread-path"/></svg>
+
+  <header class="site-header">
+    <a class="logo" href="index.html">John Shi</a>
+    <nav>
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#experiences">Experience</a>
+      <a href="index.html#hobbies">Hobbies</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <article class="item" id="item">
+      <a class="back" id="back" href="index.html">← Back</a>
+      <p class="tagline" id="item-tagline"></p>
+      <h1 id="item-title"></h1>
+      <p class="item-blurb" id="item-blurb"></p>
+      <dl class="facts" id="item-facts"></dl>
+      <div class="item-links" id="item-links"></div>
+      <div class="item-hero" id="item-hero"></div>
+      <div class="item-body" id="item-body"></div>
+      <div class="item-media" id="item-media"></div>
+    </article>
+
+    <nav class="next" id="next"></nav>
+  </main>
+
+  <footer class="site-footer">
+    <span>© <span id="year"></span> John Shi</span>
+  </footer>
+
+  <script src="content.js"></script>
+  <script src="item.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
