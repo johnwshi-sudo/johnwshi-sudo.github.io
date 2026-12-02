@@ -45,7 +45,7 @@ const CONTENT = {
       tagline: "U-M Business+Tech AI Sprint · Client project",
       title: "Underwriting Assistant for Invest Detroit™",
       blurb: "Software that analyzes client financials for Invest Detroit™.",
-      summary: "Software that turns a borrower’s financial documents into a draft Investment Summary in minutes instead of about 17 days.",
+      summary: "Software that takes in a borrower’s financial documents and drafts an Investment Summary in minutes instead of about 17 days, passing 99.97% of its checks.",
       image: "images/invest-detroit-summary.jpg",
       facts: [
         ["When", "Oct – Nov 2026"],
@@ -61,44 +61,55 @@ const CONTENT = {
         {
           h: "The problem",
           body: [
-            "Invest Detroit is a Michigan community development lender that fills the financing gaps banks won’t. Before a loan goes to committee, an underwriter re-keys the borrower’s business plan, projections, financial statements and rent rolls into a template by hand, then analyzes it by hand. Each Investment Summary took about 17 days.",
+            "Invest Detroit is a Michigan community development lender that fills the financing gaps banks won’t. Before a loan goes to committee, an underwriter re-keys the borrower’s business plan, projections, financial statements and rent rolls into a template __by hand__, then analyzes it, __once again, by hand__. Each Investment Summary took about __17 days__.",
           ],
         },
         {
           h: "What we built",
           body: [
-            "An underwriter uploads a borrower’s PDF package and gets back a draft Investment Summary in Invest Detroit’s own format. They review it, edit any input (which recalculates everything), and export it to Word.",
+            "An underwriter uploads a borrower’s PDF package and gets back a draft Investment Summary in Invest Detroit’s own format. They review it, edit any input (which recalculates everything), and export it to Word. The summary includes:",
             { list: [
-              "Operating highlights, EBITDA, debt service and DSCR",
+              "Operating highlights, EBITDA, debt service and __DSCR__",
               "Ratio exhibits, break-even and vacancy sensitivity, sources and uses, rent roll, collateral and LTV",
-              "Checks against Invest Detroit’s 2026 credit guidelines, with every exception listed",
-              "An industry comparison by NAICS code using IRS Statistics of Income data",
+              "__Checks against Invest Detroit’s 2026 credit guidelines__, with every exception listed",
+              "__An industry comparison by NAICS code__ using IRS Statistics of Income data",
               "A draft term sheet and risk rating",
             ] },
+            "In short, Invest Detroit can run its entire financial analysis of a client from one file upload. The result follows the same templates, calculations and format Invest Detroit already uses, __cutting the analysis from an estimated 17 days to minutes__.",
           ],
         },
         {
-          h: "The rule that shaped everything",
+          h: "How it works",
           body: [
-            "Claude reads the documents and code does the math. No number in the memo comes from the AI. Every value it extracts keeps its source document, page and confidence, and the review screen opens the exact page it came from. Anything missing becomes a visible “Underwriter to complete” placeholder instead of a guess. The tool drafts; people decide.",
+            "The software reads the uploaded documents and does all of the financial math itself. __No number comes from the AI__; every figure comes from actual calculations in code. Every value it extracts keeps its source document, page and confidence, and the review screen opens the exact page it came from.",
+            "The software checks its own work and __deletes uploaded files within 24 hours__ for confidentiality. Anything missing becomes a visible “Underwriter to complete” placeholder instead of a guess, so every uncertainty is __left for Invest Detroit to review__ before the summary is exported. The tool drafts; people decide.",
           ],
         },
         {
           h: "What went wrong and how we fixed it",
           body: [
             { list: [
-              "Four of the five sample PDFs Invest Detroit sent were image-only scans with no text layer, and one was rotated 90°. Normal PDF text parsing got nothing out of them, so we switched to having Claude read each page as an image.",
-              "Invest Detroit’s own sample memos had spreadsheet errors. A “Net Margin” row repeated Gross Margin, a cash-flow row pointed at the real-estate-tax row, and some labeled percentages didn’t match their math (a “10%” contingency was really 8.8%). Instead of copying those mistakes, the tool computes the correct value and the differences are documented.",
-              "Several inputs the memos depend on, like the debt schedule, appraisal and credit reports, weren’t in the documents at all. Rather than let the model fill them in, we made them underwriter inputs on their own tab.",
-              "We had to reverse-engineer Invest Detroit’s exact methods, like how they compute EBITDA, debt service and break-even sales, until the tool matched their numbers to the dollar.",
+              "Invest Detroit sent us redacted client documents along with their own Investment Summaries for those clients. However, __four of the five sample PDFs were image-only scans with no text layer__, so normal parsing returned nothing. We switched to having Claude read each page as an image. To make that reliable, the team went through every PDF by hand, cleaned up pages so they were fully legible, and in the process learned Invest Detroit’s methods line by line.",
+              "Invest Detroit wanted each client’s numbers compared against NAICS industry data to make sure they were realistic and not fabricated. That data changes over time, which would make a hard-coded comparison go stale. We __built an agent into the software__ that checks for the newest data, plus a cross-referencing step that looks up recent news, so the comparison stays current.",
+              "__Invest Detroit’s own sample memos had spreadsheet errors.__ A “Net Margin” row repeated Gross Margin, a cash-flow row pointed at the real-estate-tax row, and some labeled percentages didn’t match their math (a “10%” contingency was really 8.8%). Instead of copying those mistakes, the tool computes the correct value and documents the difference.",
+              "Several inputs the memos depend on, like the debt schedule, appraisal and credit reports, __weren’t in the documents at all__. Rather than let the model fill them in, we made them underwriter inputs on their own tab.",
+              "We had to __reverse-engineer Invest Detroit’s exact methods__, like how they compute EBITDA, debt service and break-even sales, until the tool matched their numbers to the dollar.",
+              "Because this is software meant for real client data, security mattered. We first had the software delete documents right after processing and added a Duo Mobile security check. Then we found it was still keeping a history of past analyses, so the team dug through the source code __to find and change how the software kept memory of client data__.",
             ] },
           ],
         },
         {
           h: "Testing",
           body: [
-            "I generated 580+ fictional borrowers to test the software against an independent answer key. It passed 43,039 of 43,051 checks (99.97%) and caught every planted error, such as flipped signs and duplicate uploads.",
-            "Against Invest Detroit’s two sample Investment Summaries, 387 figures were compared. 353 matched exactly, and every other difference was explained by display rounding, an exact solve where the sample used Excel goal-seek, or an error in the sample itself. None were unexplained.",
+            "To stress-test the software, I generated __580+ fictional borrower packages__ modeled on the redacted files Invest Detroit sent, and checked the output against an independent answer key. We iterated on the extraction and calculation code until it passed __43,039 of 43,051 checks (99.97%)__ and caught every planted error, such as flipped signs and duplicate uploads.",
+            "Against Invest Detroit’s two real sample Investment Summaries, __387 figures were compared and 353 matched exactly__. Every other difference was explained by display rounding, an exact solve where the sample used Excel Goal Seek, or an error in the sample itself. None were unexplained.",
+          ],
+        },
+        {
+          h: "What I learned",
+          body: [
+            "Building software alongside a real company taught me how to turn a client’s actual needs into a working product. I learned how to work with messy real-world data, test a system against an answer key, and __build an agent__ (for the NAICS checks). Along the way I got an inside look at how a modern lender decides whether a client is a good or bad investment.",
+            "Giving periodic presentations and updates to Invest Detroit showed me the business side of building software. Working on one codebase with a team sharpened my skills in GitHub, prompting, and industry standards for security, compliance and reliability.",
           ],
         },
       ],
@@ -110,61 +121,140 @@ const CONTENT = {
       tagline: "Research with Respect · Team of five",
       title: "Synthesis of Customized Alginate Beads",
       blurb: "Synthesis & analysis of consumer alginate beads.",
-      summary: "Edible-style alginate beads that release flavor, vitamins and electrolytes into a water bottle, so you choose your dose by how many beads you add.",
+      summary: "Alginate beads that release flavor, vitamins and electrolytes into a water bottle, so the drinker chooses their dose by how many beads they add.",
       image: "images/alginate-2.jpg",
       video: "images/alginate.mp4",
       facts: [
         ["When", "Sep 2026 – Present"],
         ["Team", "Mialie Arbelius, Lily Chang, Finn Moore, Luca Pannozzo, John Shi"],
-        ["Methods", "Alginate gelation, spectrophotometry, ImageJ"],
+        ["Methods", "Alginate gelation, UV-Vis spectrophotometry, serial dilution, ImageJ"],
         ["Product name", "Sipple™: your drink, your dose"],
+      ],
+      links: [
+        { label: "Phase 1 report (PDF)", url: "docs/alginate-phase1-report.pdf" },
+        { label: "Presentation slides (PDF)", url: "docs/alginate-phase1-slides.pdf" },
       ],
       sections: [
         {
           h: "The problem",
           body: [
-            "People who flavor or supplement their drinks get little control over flavor strength or dose. Pre-mixed drinks lock you into one formula and create a lot of single-use plastic, and juggling several separate pills leads to pill fatigue. Our team, Research with Respect, set out to fold flavor, vitamins and electrolytes into small beads you drop into a 500 mL bottle of water. Want a stronger drink? Add more beads.",
+            "People who flavor or supplement their water get almost no control over flavor strength or dose. Pre-mixed drinks lock you into one formula and generate a lot of single-use plastic (the US produced about 14.5 million tons of plastic packaging in 2019 and recycled only 2.4 million). Taking several separate supplement pills leads to __pill fatigue__, and people stop taking them.",
+            "Our team, Research with Respect, set out to fold flavor, vitamins and electrolytes into small beads you drop into a 500 mL bottle of water. __Want a stronger drink? Add more beads.__",
           ],
         },
         {
           h: "The chemistry",
           body: [
-            "Sodium alginate is a cheap, non-toxic polymer from brown algae. When a drop of it hits a calcium solution, calcium ions crosslink the alginate chains (the “egg-box” model) and the drop instantly gels into a bead. Anything mixed into the alginate gets trapped inside, then slowly diffuses back out once the bead sits in water. Curing time, alginate concentration and calcium concentration all change how fast that happens.",
-            "Our beads carried vitamin B12, vitamin D, glucose, salt and blue raspberry flavoring. We mixed 3% sodium alginate with the flavoring solution at a 2:1 ratio (2% alginate, 33% flavoring) and dripped it through a 14-gauge needle into 2% calcium chloride containing the same 33% flavoring, so the beads wouldn’t be diluted while they cured.",
+            "Sodium alginate is a cheap, non-toxic polymer extracted from brown algae. When a drop of it hits a calcium chloride bath, Ca²⁺ ions bind the guluronic-acid blocks of neighboring chains and __crosslink them into a gel__ (the “egg-box” model), so each drop instantly becomes a bead. Anything mixed into the alginate is trapped inside, then __diffuses back out__ once the bead sits in water. Curing time, alginate concentration and calcium concentration all change how fast that happens, and curing time was the variable we chose to tune.",
+            "Each ingredient had a reason. About half the population is low in __vitamin D__, 10–20% of older adults are deficient in __vitamin B12__, athletes lose __salt and sugar__ when they sweat, and __blue raspberry__ extract makes it taste good.",
+            { img: "images/alginate-ingredients.jpg", caption: "Our ingredients, left to right: vitamin D, glucose, blue raspberry flavoring, sodium chloride and vitamin B12." },
           ],
         },
         {
           h: "What we did in Phase 1",
           body: [
-            { list: [
-              "Lab 1: made the flavoring solution and the first prototype beads",
-              "Lab 2: remade the beads with FD&C Blue 2 dye and built a standard curve (A = 0.236x + 0.0307) by serially diluting the dye to convert absorbance into concentration",
-              "Lab 3: ran a diffusion study, with three beads in 1.5 mL of water for 2.5 to 15 minutes, in triplicate, for beads cured 5, 10 and 15 minutes",
-              "Measured bead size in ImageJ: the blue beads averaged 0.344 cm across, with a volume of about 0.038 mL",
+            { h3: "Lab 1 · First prototype" },
+            "We made a 6 mL flavoring solution (0.1 g vitamin B12, 0.1 g NaCl, 1 g glucose, 0.5 mL blue raspberry flavoring, 5,000 IU vitamin D) and __dripped it with 2% sodium alginate through a 14-gauge needle__ into a 2% CaCl₂ curing bath. The bath carried the same flavoring concentration as the beads, so flavor wouldn’t be pulled out of the beads while they cured. Beads were stored in 0.2% CaCl₂ so they wouldn’t keep curing or leak.",
+            { h3: "Lab 2 · Remake with dye and a standard curve" },
+            "We remade a triple batch with __FD&C Blue 2 dye__ so release could be measured, mixing two parts 3% alginate with one part flavoring (2% alginate, 33% flavoring). Then we __serially diluted the dye seven times__, from 100% down to 0.78%, and measured each standard on the spectrophotometer to build a standard curve.",
+            { imgs: [
+              { src: "images/alginate-stirring.jpg", caption: "Mixing the flavoring solution" },
+              { src: "images/alginate-dilutions.jpg", caption: "Serial dilution standards for the curve" },
             ] },
-            "I co-authored the 20-page Phase 1 report and the Phase 2 proposal.",
+            { h3: "Lab 3 · Diffusion study" },
+            "We split about 50 beads into each of three curing times (5, 10 and 15 minutes). For each, we placed __three beads in 1.5 mL of DI water__ for 2.5, 5, 7.5, 10 and 15 minutes, __in triplicate__, then moved 1 mL into a cuvette and read its absorbance at 610 nm. That’s 45 readings in total.",
+            { imgs: [
+              { src: "images/alginate-diffusion-tubes.jpg", caption: "Three beads per tube, releasing dye" },
+              { src: "images/alginate-spectro.jpg", caption: "Cuvettes loaded in the spectrophotometer" },
+            ] },
+            "I co-authored the 20-page Phase 1 report (linked at the top) and the Phase 2 proposal.",
+          ],
+        },
+        {
+          h: "Results",
+          body: [
+            { h3: "Bead size and shape" },
+            "We measured 10 random beads from each batch in ImageJ, across two perpendicular diameters. The ratio of the two diameters shows how round a bead is (1.0 is a perfect sphere).",
+            { table: {
+              caption: "Bead measurements (n = 10 per batch, mean ± sample SD)",
+              head: ["", "Lab 1 (pink)", "Lab 2 (blue)"],
+              rowHead: true,
+              rows: [
+                ["Mean diameter", "0.370 cm", "0.416 cm"],
+                ["Roundness (diameter ratio)", "1.059 ± 0.080", "1.101 ± 0.061"],
+                ["Surface area", "0.432 ± 0.012 cm²", "0.546 ± 0.040 cm²"],
+                ["Volume", "≈ 0.027 mL", "≈ 0.038 mL"],
+              ],
+              note: "Target volume was about 0.03 mL. The blue beads came out slightly large and slightly oval.",
+            } },
+            { imgs: [
+              { src: "images/alginate-pink-beads.jpg", caption: "Lab 1: pale pink beads (B12 only)" },
+              { src: "images/alginate-blue-beads.jpg", caption: "Lab 2: blue beads with FD&C Blue 2" },
+            ] },
+            { h3: "Standard curve" },
+            { table: {
+              caption: "FD&C Blue 2 + flavoring standards",
+              head: ["Concentration (%)", "0 (blank)", "0.78", "1.56", "3.13", "6.25", "12.5"],
+              rowHead: true,
+              rows: [["Absorbance", "0.000", "0.200", "0.392", "0.801", "1.553", "2.954"]],
+              note: "Linear fit: __A = 0.236x + 0.0307, R² = 0.999__. The 25–100% standards were too concentrated to read.",
+            } },
+            { img: "images/alginate-standard-curve.png", caption: "Standard curve used to turn every absorbance reading into a dye concentration." },
+            { h3: "Diffusion study" },
+            { table: {
+              caption: "Average absorbance at 610 nm by curing time (3 beads in 1.5 mL, n = 3, mean ± SD)",
+              head: ["Diffusion time", "Cured 5 min", "Cured 10 min", "Cured 15 min"],
+              rowHead: true,
+              rows: [
+                ["2.5 min", "0.095 ± 0.013", "0.110 ± 0.023", "0.141 ± 0.010"],
+                ["5 min", "0.141 ± 0.017", "0.116 ± 0.003", "0.223 ± 0.028"],
+                ["7.5 min", "0.195 ± 0.026", "0.153 ± 0.020", "0.188 ± 0.031"],
+                ["10 min", "0.192 ± 0.017", "0.140 ± 0.014", "0.216 ± 0.015"],
+                ["15 min", "0.182 ± 0.023", "0.148 ± 0.020", "0.276 ± 0.031"],
+              ],
+              note: "Converted with the standard curve, the released dye ranged from 0.27% to 1.04% of the stock concentration.",
+            } },
+            { img: "images/alginate-diffusion-chart.png", caption: "Release over time for each curing time. Error bars are one standard deviation." },
+            { h3: "What the data says" },
+            { list: [
+              "__The beads work.__ They formed reliably and released their contents into water, which proves the basic product idea.",
+              "Beads cured 10 minutes released less than beads cured 5 minutes at four of five time points, the expected direction if longer curing tightens the gel. But the trend is weak, and the replicate ranges overlap at 2.5 minutes.",
+              "__Beads cured 15 minutes released the most__, the opposite of what we expected, and varied the most between replicates.",
+              "Release peaked around 7.5 minutes and then dipped slightly. Diffusion can’t reverse, so that dip is noise about the size of our replicate spread.",
+              "Bottom line: the concept is proven, but the precision isn’t there yet, so __the product isn’t ready for consumers__. Phase 2 fixes that.",
+            ] },
           ],
         },
         {
           h: "What went wrong and how we fixed it",
           body: [
             { list: [
-              "Vitamin B12 turned our first beads pale pink, too faint for the spectrophotometer to read, and the solution lost its smell after a week, so we suspected spoilage. We remade everything with FD&C Blue 2 dye so the release could actually be measured.",
-              "Vitamin D didn’t dissolve, which risked leaving solids in the liquid that could throw off readings.",
-              "The 15-minute beads released the most dye, the opposite of what we expected. We traced it to curing times overlapping: beads started curing as soon as they were dropped, long before the timer started. For Phase 2, we drop a set number of beads first and then start the timer, separating a new group every 30 seconds.",
-              "Most absorbance readings fell below 0.2, where the spectrophotometer is unreliable. Phase 2 uses 20 beads in 5 mL of water to keep readings between 0.2 and 0.8.",
-              "Rinsing cuvettes with tap water between trials likely left water behind and diluted samples. We flagged it as a source of error to remove.",
+              "__Vitamin B12 turned our first beads pale pink__, too faint for the spectrophotometer to read. We added FD&C Blue 2 dye so release could actually be measured.",
+              "After a week in storage, __the flavoring solution had lost its smell__ and we suspected spoilage. Rather than test questionable beads, we remade the whole batch from scratch in Lab 2.",
+              "__Vitamin D didn’t dissolve.__ Solid particles in the liquid could scatter light and throw off absorbance readings, so we flagged it for the edible Phase 2 formula.",
+              "We ran out of glucose for the triple batch and used 1.3 g instead of 3 g. We judged it wouldn’t meaningfully change bead porosity and documented it.",
+              "__Curing times overlapped.__ All beads were dripped in one large, untimed batch over several minutes and left in the calcium bath the whole time, so they started curing the moment they were dropped, long before any timer. A bead labeled “5 minutes” may have cured longer than one labeled “15 minutes,” which is the most likely reason the 15-minute beads released the most. We split the batch into thirds to even it out, and for Phase 2 we __drop a set number of beads first, then start the timer__, pulling a new group out of the bath every 30 seconds from a syringe pump.",
+              "__Most absorbance readings fell below 0.2__, where the spectrophotometer is unreliable. Phase 2 uses 20 beads in 5 mL of water to keep readings between 0.2 and 0.8.",
+              "The dye wasn’t at the same concentration everywhere: the stored flavoring solution used 500 µg/mL, while the beads and standards used 300 µg/mL. Phase 2 uses __one dye concentration for both the standards and the beads__ so the curve applies directly.",
+              "__We reused cuvettes__ and rinsed them with tap water between the 5- and 10-minute trials. Leftover water could dilute samples and its minerals can absorb light, which may have pulled those readings down. Phase 2 uses fresh cuvettes.",
+              "Our diffusion times were too short to see the release level off. Phase 2 __extends diffusion until absorbance plateaus__, so we can report the time to full release.",
+              "The blue beads came out about 25% larger than our 0.03 mL target and slightly oval. Phase 2 tests drip speed and stirring to make them rounder and more consistent.",
             ] },
           ],
         },
         {
           h: "Phase 2",
           body: [
-            "We’re making the beads edible by switching to food-grade sodium alginate and calcium lactate gluconate, aiming for a texture like tapioca boba. We’re also testing drip speed (0.5 to 0.7 mL/min) and stirring (none, 100 and 150 rpm) to make the beads rounder and more consistent, and calculating how many beads it takes to reach a target flavor in 500 mL of water.",
+            "We’re making the beads __edible__ by switching to food-grade sodium alginate and calcium lactate gluconate, aiming for a texture like tapioca boba. We’re also testing __drip speed (0.5 to 0.7 mL/min) and stirring (none, 100 and 150 rpm)__ to make the beads rounder and more consistent, and calculating __how many beads it takes to reach a target flavor in 500 mL of water__.",
+            "We’re also fixing every Phase 1 error above: fresh cuvettes, one dye concentration, more beads per sample, longer diffusion, and pulling beads out of the curing bath every 30 seconds instead of leaving them all in for the full 15 minutes. The Phase 2 report will be linked here when it’s done.",
           ],
         },
       ],
-      gallery: [{ src: "images/alginate-1.jpg", caption: "Finished beads drying" }],
+      gallery: [
+        { src: "images/alginate-strainer.jpg", caption: "Blue beads straining after curing" },
+        { src: "images/alginate-1.jpg", caption: "Finished beads drying" },
+        { src: "images/alginate-racks.jpg", caption: "Diffusion samples, 45 in all" },
+      ],
     },
 
     {
@@ -253,28 +343,32 @@ const CONTENT = {
 
     {
       id: "unknown-chemicals",
-      tagline: "Qualitative wet-lab analysis",
+      tagline: "AP Chemistry final practical · Team lab",
       title: "Identifying Unknown Chemicals",
       blurb: "Identification of 4 unknown chemicals out of 40 candidates.",
-      summary: "Identified 3 of 4 unknown solids from a pool of 40 candidates using only qualitative wet-lab tests.",
+      summary: "Identified 3 of 4 unknown white solids from a pool of 40 candidates using only qualitative wet-lab tests.",
       image: "images/unknown-flame-tests.jpg",
       facts: [
         ["When", "Mar – Apr 2025"],
         ["Result", "3 of 4 unknowns identified"],
         ["Candidates", "40 compounds"],
-        ["Methods", "22 different tests"],
+        ["Methods", "22-test qualitative matrix"],
+      ],
+      links: [
+        { label: "Candidate database (.xlsx)", url: "docs/unknowns-candidate-database.xlsx", download: true },
+        { label: "Our test results (.xlsx)", url: "docs/unknowns-test-results.xlsx", download: true },
       ],
       sections: [
         {
           h: "Overview",
           body: [
-            "We were given four unknown white solids, labeled A through D, that could be any of 40 candidate compounds, from ammonium chloride to zinc sulfate. There were no instruments to just read the answer. Every identification had to come from qualitative tests on the bench, cross-referenced with published data.",
+            "This was the defining lab practical of my AP Chemistry course. We were given four unknown white solids, labeled A through D, that could be any of 40 candidate compounds, from ammonium chloride to zinc sulfate. There were no instruments to just read the answer. __Every identification had to come from qualitative tests on the bench__, cross-referenced with published data.",
           ],
         },
         {
-          h: "How I approached it",
+          h: "How we approached it",
           body: [
-            "I built a spreadsheet with every candidate’s formula, molar mass, bonding type, expected flame color, water and ethanol solubility, pH and conductivity, then designed a 22-method testing matrix to tell them apart. The tests included:",
+            "Our team built a spreadsheet with every candidate’s formula, molar mass, bonding type, expected flame color, water and ethanol solubility, pH and conductivity, then __designed a 22-method testing matrix__ to tell them apart. Both spreadsheets are linked at the top of this page. The tests included:",
             { list: [
               "Flame tests for the metal ion",
               "Solubility in water and ethanol, conductivity, and pH with strips, universal indicator, bromothymol blue and phenolphthalein",
@@ -283,13 +377,43 @@ const CONTENT = {
               "Halide tests with silver nitrate plus ammonia, and starch plus bleach",
               "Melting behavior on aluminum foil",
             ] },
-            "Each result ruled candidates in or out. For example, a crimson flame pointed to lithium, and fizzing with hydrochloric acid pointed to a carbonate.",
+            "Each result ruled candidates in or out. A crimson flame pointed to lithium, and fizzing with hydrochloric acid pointed to a carbonate. Because the tests overlapped, agreeing results __guided us to the right compound, but one wrong result could just as easily misdirect us__.",
           ],
         },
         {
-          h: "What went wrong and how I fixed it",
+          h: "How the lab days ran",
           body: [
-            "Results often conflicted. A flame color might point one way while a precipitate pointed another, readings were sometimes faint enough to be contamination, and some published data disagreed with what I saw. Instead of forcing an answer, I marked those tests to redo, retested them, and eliminated candidates systematically, working in daily cycles of bench testing, elimination and retrials until the evidence lined up.",
+            { h3: "Day one" },
+            "We tried to check off as many boxes as we could. We started with flame tests, since they eliminate the most candidates at once, then moved to halide tests, melting, precipitation and solubility. With limited time, we __ran the most informative tests first__.",
+            { h3: "Every day after" },
+            "Each unknown had its own tally of the 40 candidates, and we narrowed it down day by day through __systematic elimination and retrials__, checking each result against published data. Ruling out a candidate took a __unanimous team decision__. In lab, everyone had a job at all times: recording data, cleaning glassware for the next trial, or running reactions.",
+            "Every night, we planned the next day: who would do what and when, and how the plan would change depending on the outcome (for example, if A formed a precipitate, switch to a different set of tests).",
+            { h3: "When the results got murky" },
+            "Near the end, most of the remaining reactions were borderline. Were those bubbles? Was it endothermic? Was that a precipitate or just cloudiness? To get clear answers, we __overloaded reactions__ with extra reagent, leaned on odor, and even __combined several of the given reagents__ to force a defining outcome.",
+          ],
+        },
+        {
+          h: "What went wrong and how we fixed it",
+          body: [
+            { list: [
+              "__Results conflicted, a lot.__ A flame color might point one way while a precipitate pointed another, some readings were faint enough to be contamination, and some published data disagreed with what we saw. Every conflicting result was marked for a redo instead of forced into an answer.",
+              "__Some unknowns came down to two candidates.__ Our first two unknowns were clearly carbonates, but narrowing down which one was hard. Unknown A, for example, could have been ammonium carbonate or sodium carbonate, and nearly every reaction looked the same. We had to rely on odor, whether a reaction was exothermic or endothermic (barely noticeable at this scale), and very faint precipitates.",
+              "When retesting still didn’t settle it, we pushed reactions to extremes. Unknown D came down to a tiny bubbling result in the silver nitrate and ammonia halide test. We __overloaded both reactants and got a clear negative__, which ruled out our other guess, sodium iodide, and confirmed __citric acid__.",
+              "__Contamination was the biggest problem of the whole practical.__ Early on, reactions that seemed to form precipitates were disproven on retrial. Several classes were sharing the same beakers and reagents, so contaminants survived normal cleaning. Once we figured that out, we cleaned our own glassware thoroughly before every reaction and ran repeat trials of the same reaction on the same day.",
+            ] },
+          ],
+        },
+        {
+          h: "What I learned",
+          body: [
+            "This practical pulled together every wet-lab technique that first got me into chemistry, in a fast cycle of bench work, immediate analysis and planning for the next day.",
+            { list: [
+              "__Lab safety:__ PPE, following the lab’s SOPs, handling potentially hazardous chemicals, and proper disposal",
+              "__Applying chemical theory__, like reaction prediction, acid–base chemistry, solubility, kinetics and phase changes, to explain what happened on the bench",
+              "__Teamwork in a tight space__, sharing sinks, benches, glassware and reagents, and adapting the plan as materials and results changed",
+              "__Documentation__: detailed notes on every reaction, cross-referenced against chemical databases",
+            ] },
+            "That loop of testing, documenting, explaining and repeating based on data is what I expect real lab work to look like, and it’s where I learned the most.",
           ],
         },
       ],
@@ -301,7 +425,7 @@ const CONTENT = {
       title: "Asterion: Drug Discovery Software",
       blurb: "Drug discovery software.",
       summary: "A drug-discovery workspace that proposes candidate molecules and shows the evidence and edits behind each one.",
-      image: "images/asterion.png",
+      image: "images/asterion.jpg",
       facts: [
         ["When", "Sep 2026"],
         ["Event", "JacHacks a2Tech"],
@@ -316,17 +440,18 @@ const CONTENT = {
         {
           h: "The idea",
           body: [
-            "A database search returns biological records, and a scoring tool returns a number, but neither shows how a candidate molecule was derived or what evidence shaped it. Asterion puts those steps in one workspace: start with a biological target and a seed molecule, look at the pathway and drug–gene evidence, then follow a visible chain of molecular edits.",
+            "A database search returns biological records, and a scoring tool returns a number, but neither shows how a candidate molecule was derived or what evidence shaped it. __Asterion puts those steps in one workspace__: start with a biological target and a seed molecule, look at the pathway and drug–gene evidence, then follow a visible chain of molecular edits.",
+            "We built it for the JacHacks hackathon, so __the whole project is written in the Jac language__.",
           ],
         },
         {
           h: "How it works",
           body: [
             { list: [
-              "Pulls target and pathway context from KEGG and drug–gene interaction records from DGIdb",
-              "RDKit validates the seed molecule, applies predefined reaction rules to generate valid analogs, and calculates molecular weight, LogP, and hydrogen-bond donors and acceptors",
-              "Candidates are screened with Lipinski’s rule of 5 and shown as a lineage, with the edit behind each generation",
-              "Each candidate has a 3D ball-and-stick model you can rotate and zoom",
+              "Pulls target and pathway context from __KEGG__ and drug–gene interaction records from __DGIdb__, two public catalogs of biological and known-drug data",
+              "__RDKit__ validates the seed molecule, applies predefined reaction rules to generate valid analogs, and calculates molecular weight, LogP, and hydrogen-bond donors and acceptors",
+              "Candidates are screened with __Lipinski’s rule of 5__ and shown as a lineage, with the edit behind each generation",
+              "Each candidate has a __3D ball-and-stick model__ you can rotate and zoom",
               "Targets, evidence and candidates are nodes in a Jac graph, and a Jac walker traverses it and records its route",
             ] },
             "Refinement is bounded: up to four improving rounds, stopping early when no valid or better molecule is found.",
@@ -336,16 +461,24 @@ const CONTENT = {
           h: "What went wrong and how we fixed it",
           body: [
             { list: [
-              "Biological names don’t map cleanly to database records. KEGG and DGIdb returned different kinds of matches, nothing, or errors, so we handled incomplete responses and showed where each piece of evidence came from.",
-              "A reaction rule can suggest a molecule RDKit can’t sanitize or build in 3D. We validate every proposed molecule, throw out invalid and duplicate ones, and stop when nothing better can be found.",
-              "It’s easy to overstate results. A drug-like property profile isn’t proof a molecule binds its target, so the app presents the rule-of-5 screen and score as early filters, not evidence that a molecule works.",
+              "Biological names don’t map cleanly to database records. KEGG and DGIdb returned different kinds of matches, nothing, or errors, __so we handled incomplete responses and showed where each piece of evidence came from__.",
+              "A reaction rule can suggest a molecule RDKit can’t sanitize or build in 3D. We validate every proposed molecule, __throw out invalid and duplicate ones, and stop when nothing better can be found__.",
+              "It’s easy to overstate results. __A drug-like property profile isn’t proof a molecule binds its target__, so the app presents the rule-of-5 screen and score as early filters, not evidence that a molecule works.",
             ] },
           ],
         },
         {
           h: "Leading the team",
           body: [
-            "We built it in about 16 hours. I taught teammates GitHub, VS Code and agentic coding, then split the work into the interface, a live network-activity display, and debugging so we could merge everything in time.",
+            "We built Asterion in about 16 hours. Before we could split the work, I had to get everyone set up: I showed teammates how to connect their folders to VS Code and VS Code to coding agents, how to write __clear prompts and have the AI check and iterate on its own work__, and the full GitHub workflow, from navigation and security to merging one project with multiple collaborators.",
+            "Then I split the work into the interface, a live network-activity display, and debugging, so each teammate had a concrete responsibility and we could merge everything on GitHub in time.",
+          ],
+        },
+        {
+          h: "What I learned",
+          body: [
+            "This project strengthened my understanding of AI prompting, software development logistics, and collaborating on a shared codebase. I learned to build a working web interface with AI and to __integrate KEGG, DGIdb and RDKit__ to find, categorize and visualize molecules on demand.",
+            "It was also my first hackathon. Building, testing, iterating and debugging all within 24 hours was new, and so was teaching agentic coding to others. It won’t be my last.",
           ],
         },
       ],
@@ -353,14 +486,15 @@ const CONTENT = {
 
     {
       id: "spectrophotometer",
-      tagline: "Independent build · In progress",
+      tagline: "Independent build · On hold",
       title: "Prism Spectrophotometer",
       blurb: "Homemade spectrophotometer instrument using a prism.",
-      summary: "A homemade prism spectrophotometer, built because I couldn’t safely run chemistry at home but could still measure it.",
+      summary: "A homemade prism spectrophotometer I designed and 3D-printed on my own. It isn’t finished, but it taught me how much patience real engineering takes.",
       image: "images/spectro-setup.jpg",
       facts: [
         ["When", "Jul 2025 – Sep 2026"],
         ["Type", "Independent project"],
+        ["Status", "On hold, not yet producing measurements"],
         ["Built with", "CAD, 3D printing, glass prism"],
       ],
       models: [
@@ -372,19 +506,40 @@ const CONTENT = {
         {
           h: "Why I built it",
           body: [
-            "After one reaction got me hooked on chemistry, I wanted to experiment at home, but that wasn’t safe. So I built an instrument that measures chemistry instead. A spectrophotometer splits light into its wavelengths so you can see what a sample absorbs.",
+            "After one reaction got me hooked on chemistry, I wanted to experiment at home, but that wasn’t safe. So I set out to build an instrument that measures chemistry instead. A spectrophotometer splits light into its wavelengths so you can see which colors a sample absorbs, the same measurement I later relied on to track dye release in my [alginate bead project](item.html?id=alginate-beads).",
           ],
         },
         {
           h: "How it works",
           body: [
-            "Light from the source passes through a 0.5 mm slit, gets collimated into a straight beam, and then hits a glass prism that spreads it into a visible spectrum.",
+            "Light from the source passes through a __0.5 mm slit__, gets __collimated__ into a straight beam, and then hits a __glass prism__ that bends each wavelength by a different amount, spreading white light into a visible spectrum. A sample placed in the beam would absorb some of those colors, and measuring which ones and how much is what identifies it.",
           ],
         },
         {
           h: "What went wrong and how I fixed it",
           body: [
-            "Getting a clean spectrum came down to optical alignment. I went through paper-tube collimators first, then designed a light housing in CAD, and tried several different light sources until the dispersion was clear.",
+            { list: [
+              "__Getting a clean spectrum came down to alignment.__ Small angle errors between the slit, collimator and prism blurred or shifted the colors.",
+              "My first collimators were paper tubes, which couldn’t hold the beam steady. I moved to a __light housing I designed in CAD and 3D-printed__, with a separate slit piece and channels that fix every part’s position.",
+              "Different light sources gave very different spectra, so I tried several until the dispersion was clear enough to see the full band of colors.",
+            ] },
+          ],
+        },
+        {
+          h: "Where it stands",
+          body: [
+            "The optics work: the housing produces a visible spectrum. What’s missing is the detector and calibration needed to turn that spectrum into real absorbance numbers, so __I don’t have measurements or conclusions to report yet__. I’ve put the project on hold while I focus on lab research, and I’m keeping it here because of what building it taught me.",
+          ],
+        },
+        {
+          h: "What I learned",
+          body: [
+            { list: [
+              "__Engineering is iterative and tedious.__ Most of the work was small adjustments, reprints and re-tests, not big breakthroughs.",
+              "__Light physics__: how a prism disperses wavelengths and why slit width and collimation decide how sharp a spectrum is",
+              "__CAD and 3D printing__: designing parts that hold optics at exact angles, then printing and refitting them",
+              "__Mechanics and basic electronics__: mounting and aligning parts, and how a sensor would need to respond to different wavelengths",
+            ] },
           ],
         },
         {
@@ -405,20 +560,22 @@ const CONTENT = {
       facts: [
         ["When", "Sep 2026 – Present"],
         ["Team", "University of Michigan ChemE Car, stopping subteam"],
-        ["Reactions", "Chemical chameleon, ethyl acetate saponification"],
+        ["Reactions", "Chemical chameleon, ethyl acetate saponification, traffic light"],
+        ["My trials", "50+ chameleon runs"],
       ],
       sections: [
         {
           h: "Overview",
           body: [
-            "In ChemE Car competitions, a shoebox-sized car has to travel a set distance and stop, and both the power and the stopping have to come from chemical reactions. On the stopping subteam, our job is the “brakes”: a reaction whose timing we know well enough to stop the car at the right moment.",
-            "I’ve run 30+ trials so far, timing the color changes of the chameleon reaction and measuring the heat released by ethyl acetate saponification, so the reactions line up with the car’s internal timer.",
+            "In ChemE Car competitions, a shoebox-sized car has to travel a set distance and stop, and both the power and the stopping have to come from chemical reactions. On the stopping subteam, our job is the “brakes”: __a reaction whose timing we know well enough to stop the car at the right moment__.",
+            "This year we’ve focused on the __chemical chameleon reaction__, where potassium permanganate, sugar and sodium hydroxide in water change color in stages from dark purple to yellow. A wavelength detector the team calls “valve” reads those color changes, and the chassis team converts that data into timing for the car’s brakes.",
+            "I’ve run __50+ chameleon trials__ so far, timing its color changes with “valve” and measuring the heat released by ethyl acetate saponification, so that __the reactions line up with the car’s internal timer__. We’ve also started testing the “traffic light” reaction.",
           ],
         },
         {
           h: "The chameleon reaction",
           body: [
-            "Glucose reduces potassium permanganate in a basic solution, and the permanganate changes color in stages, from blue to green to yellow. We pour the top solution into the bottom solution, time how long it takes to reach green and then yellow, and repeat across different glucose concentrations. That gives a curve the team can use to pick the right concentration for a given distance.",
+            "Sugar reduces potassium permanganate in a basic solution, and the manganese steps down through oxidation states, so the color shifts from purple through blue and green to yellow. __We pour the top solution into the bottom solution, time how long it takes to reach green and then yellow, and repeat across different sugar concentrations.__ That gives a curve the team can use to pick the right concentration for a given distance.",
           ],
         },
         {
@@ -431,10 +588,17 @@ const CONTENT = {
           h: "What went wrong and how we fixed it",
           body: [
             { list: [
-              "The car only gets two minutes to run, so we aimed for reactions that finish in 20 to 90 seconds. Our first ethyl acetate trials were too slow, and some never reached the temperature change we were looking for. We raised the sodium hydroxide concentration to 10% by weight while lowering the total mass for safety.",
-              "Ethyl acetate and sodium hydroxide don’t mix well. Since both dissolve in ethanol, we tested adding ethanol to improve contact between them and speed up the reaction.",
+              "The car only gets two minutes to run, so we aimed for reactions that finish in 20 to 90 seconds. Our first ethyl acetate trials were too slow, and some never reached the temperature change we were looking for. __We raised the sodium hydroxide concentration to 10% by weight while lowering the total mass for safety.__",
+              "Ethyl acetate and sodium hydroxide don’t mix well. Since both dissolve in ethanol, __we tested adding ethanol to improve contact between them and speed up the reaction__.",
               "Ethyl acetate evaporates quickly and boils at 77 °C, so we learned to weigh it out right before each run and to watch the maximum temperature closely.",
+              "__To speed up data collection, we run several trials at once__, which makes us heavily dependent on “valve.” When it glitches, the data gets biased, and when it’s down we time color changes by eye. Everyone’s idea of “yellow” is a little different, so each person’s reaction times are only compared with their own, which keeps the data consistent.",
             ] },
+          ],
+        },
+        {
+          h: "What I learned",
+          body: [
+            "Reliable timing takes volume: the team has run __500+ chameleon reactions__ to pin the data down, and a single biased run can throw off the curve. Working on a project team taught me to follow PPE and safety rules with strong bases, split work across people running trials in parallel, and research other reactions when one isn’t enough, which is why we added saponification and the traffic light reaction. I also learned how a wavelength detector is put together, from the light source and collimator to the sensor that reads the color.",
           ],
         },
       ],
