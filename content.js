@@ -127,6 +127,7 @@ const CONTENT = {
       summary: "Alginate beads that release flavor, vitamins and electrolytes into a water bottle, so the drinker chooses their dose by how many beads they add.",
       image: "images/alginate-2.jpg",
       video: "images/alginate.mp4",
+      videoCaption: "Lab 1: a syringe pump drips the alginate mix into the stirred calcium chloride bath. The beads are pink because this was before we switched to blue dye.",
       facts: [
         ["When", "Sep 2026 – Present"],
         ["Team", "J. Shi and four teammates (Research with Respect)"],
@@ -268,7 +269,7 @@ const CONTENT = {
       blurb: "240×240 pixel playable Arduino Minesweeper.",
       summary: "A fully playable Minesweeper built from scratch in C++ for an Arduino Uno, with a joystick, a button and a 240×240 display.",
       image: "images/minesweeper-midgame.jpg",
-      video: "images/minesweeper-demo.mp4",
+      youtube: { id: "LQpjO-c8Tcs", caption: "Clearing hard mode: 18×18 board, 55 mines" },
       facts: [
         ["When", "Mar – Aug 2026"],
         ["Award", "2nd place, VergeSci Science Fair"],
@@ -496,6 +497,8 @@ const CONTENT = {
       blurb: "Homemade spectrophotometer instrument using a prism.",
       summary: "A homemade prism spectrophotometer I designed and 3D-printed on my own. It isn’t finished, but it taught me how much patience real engineering takes.",
       image: "images/spectro-setup.jpg",
+      video: "images/spectro-prism.mp4",
+      videoCaption: "Testing the prism’s angle on top of the printed housing.",
       facts: [
         ["When", "Jul 2025 – Sep 2026"],
         ["Type", "Independent project"],
@@ -526,6 +529,12 @@ const CONTENT = {
             { list: [
               "__Getting a clean spectrum came down to alignment.__ Small angle errors between the slit, collimator and prism blurred or shifted the colors.",
               "My first collimators were paper tubes, which couldn’t hold the beam steady. I moved to a __light housing I designed in CAD and 3D-printed__, with a separate slit piece and channels that fix every part’s position.",
+            ] },
+            { imgs: [
+              { src: "images/spectro-prototype-tube.jpg", caption: "First prototype: a paper-tube collimator in front of a bulb" },
+              { src: "images/spectro-prototype-slit.jpg", caption: "A foil slit taped over the tube’s end" },
+            ] },
+            { list: [
               "Different light sources gave very different spectra, so I tried several until the dispersion was clear enough to see the full band of colors.",
             ] },
           ],
@@ -533,7 +542,11 @@ const CONTENT = {
         {
           h: "Where it stands",
           body: [
-            "The optics work: the housing projects a visible rainbow spectrum. I don’t have a photo of it, because holding the light source, housing and prism in alignment while taking the picture is a two-person job and I built this alone. What’s missing is the detector and calibration needed to turn that spectrum into real absorbance numbers, so __I don’t have measurements or conclusions to report yet__. I’ve put the project on hold while I focus on lab research, and I’m keeping it here because of what building it taught me.",
+            "The optics work. The photo below is the spectrum from an early paper-tube prototype in sunlight. I don’t have a photo of the spectrum inside the final printed housing, because holding the light source, housing and prism in alignment while taking the picture is a two-person job, and I built this alone. What’s missing is the detector and calibration needed to turn that spectrum into real absorbance numbers, so __I don’t have measurements or conclusions to report yet__. I’ve put the project on hold while I focus on lab research, and I’m keeping it here because of what building it taught me.",
+            { imgs: [
+              { src: "images/spectro-rainbow.jpg", caption: "A full rainbow split out by the prism from the paper-tube prototype" },
+              { src: "images/spectro-cad.jpg", caption: "Designing the light housing in CAD" },
+            ] },
           ],
         },
         {
@@ -563,6 +576,7 @@ const CONTENT = {
       summary: "Timing chemical reactions precisely enough to tell a car exactly when to stop.",
       image: "images/cheme-chameleon.jpg",
       video: "images/cheme-chameleon.mp4",
+      videoCaption: "Three chameleon mixes side by side (9 g, 19 g and 30 g glucose). The one with the most glucose reaches yellow first.",
       facts: [
         ["When", "Sep 2026 – Present"],
         ["Team", "University of Michigan ChemE Car, stopping subteam"],
