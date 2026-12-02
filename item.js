@@ -25,6 +25,27 @@
     return e;
   };
 
+  // Text with a little markup: __key phrase__ (underlined for skimmers),
+  // **bold**, and [label](url) links. Built as DOM nodes, never innerHTML.
+  const rich = (tag, text) => {
+    const node = el(tag);
+    const re = /__(.+?)__|\*\*(.+?)\*\*|\[([^\]]+)\]\(([^)\s]+)\)/g;
+    let last = 0, m;
+    while ((m = re.exec(text))) {
+      if (m.index > last) node.appendChild(document.createTextNode(text.slice(last, m.index)));
+      if (m[1] !== undefined) node.appendChild(el("span", "key", m[1]));
+      else if (m[2] !== undefined) node.appendChild(el("strong", "", m[2]));
+      else {
+        const a = el("a", "", m[3]); a.href = m[4];
+        if (/^https?:/.test(m[4]) || /\.(pdf|xlsx)$/i.test(m[4])) { a.target = "_blank"; a.rel = "noopener"; }
+        node.appendChild(a);
+      }
+      last = re.lastIndex;
+    }
+    if (last < text.length) node.appendChild(document.createTextNode(text.slice(last)));
+    return node;
+  };
+
   if (!item) {
     $("item-title").textContent = "Page not found";
     $("item-blurb").textContent = "This page doesn’t exist. Head back to the home page.";
@@ -51,8 +72,9 @@
   // Links
   const links = $("item-links");
   (item.links || []).forEach((l) => {
-    const a = el("a", "", l.label + " ↗");
+    const a = el("a", l.download ? "dl" : "", l.label + (l.download ? " ↓" : " ↗"));
     a.href = l.url; a.target = "_blank"; a.rel = "noopener";
+    if (l.download) a.setAttribute("download", "");
     links.appendChild(a);
   });
   if (!links.children.length) links.remove();
@@ -75,11 +97,47 @@
     const sec = el("section");
     if (s.h) sec.appendChild(el("h2", "", s.h));
     (s.body || []).forEach((b) => {
-      if (typeof b === "string") sec.appendChild(el("p", "", b));
+      if (typeof b === "string") sec.appendChild(rich("p", b));
+      else if (b.h3) sec.appendChild(el("h3", "", b.h3));
       else if (b.list) {
         const ul = el("ul");
-        b.list.forEach((li) => ul.appendChild(el("li", "", li)));
+        b.list.forEach((li) => ul.appendChild(rich("li", li)));
         sec.appendChild(ul);
+      } else if (b.table) {
+        // { table: { caption, head: [...], rows: [[...], ...], note } }
+        const t = b.table;
+        const fig = el("figure", "data-table");
+        const scroll = el("div", "table-scroll");
+        const table = el("table");
+        if (t.head) {
+          const tr = el("tr");
+          t.head.forEach((c) => tr.appendChild(rich("th", String(c))));
+          table.appendChild(el("thead")).appendChild(tr);
+        }
+        const tbody = el("tbody");
+        t.rows.forEach((r) => {
+          const tr = el("tr");
+          r.forEach((c, i) => tr.appendChild(rich(i === 0 && t.rowHead ? "th" : "td", String(c))));
+          tbody.appendChild(tr);
+        });
+        table.appendChild(tbody);
+        scroll.appendChild(table);
+        if (t.caption) fig.appendChild(rich("figcaption", t.caption));
+        fig.appendChild(scroll);
+        if (t.note) fig.appendChild(rich("p", t.note)).className = "table-note";
+        sec.appendChild(fig);
+      } else if (b.img || b.imgs) {
+        // { img, caption } or { imgs: [{ src, caption }, ...], caption }
+        const fig = el("figure", b.imgs ? "inline-fig pair" : "inline-fig");
+        (b.imgs || [{ src: b.img, alt: b.caption }]).forEach((g) => {
+          const box = el("div", "fig-img");
+          const img = el("img"); img.src = g.src; img.alt = g.alt || g.caption || b.caption || ""; img.loading = "lazy";
+          box.appendChild(img);
+          if (b.imgs && g.caption) box.appendChild(el("span", "", g.caption));
+          fig.appendChild(box);
+        });
+        if (b.caption) fig.appendChild(rich("figcaption", b.caption));
+        sec.appendChild(fig);
       }
     });
     body.appendChild(sec);

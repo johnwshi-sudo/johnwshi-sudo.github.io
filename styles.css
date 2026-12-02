@@ -35,7 +35,7 @@ a { color: inherit; }
 .thread path {
   fill: none;
   stroke: var(--line);
-  stroke-width: 1.6;
+  stroke-width: 1.5;
   stroke-linecap: round;
 }
 
@@ -178,7 +178,7 @@ dialog[open] { animation: rise .3s ease; }
 /* ---------- Intro with photo ---------- */
 .intro {
   max-width: none;
-  display: grid; grid-template-columns: 1fr 300px; gap: 64px; align-items: center;
+  display: grid; grid-template-columns: 1fr 400px; gap: 56px; align-items: center;
 }
 .intro-text { max-width: 620px; }
 .story-btn {
@@ -196,7 +196,7 @@ dialog[open] { animation: rise .3s ease; }
    and a thin ring traces the photo with a small gap */
 .portrait {
   all: unset; cursor: pointer;
-  position: relative; aspect-ratio: 1; width: 100%; max-width: 280px; justify-self: center;
+  position: relative; aspect-ratio: 1; width: 100%; max-width: 378px; justify-self: center;
   border-radius: 50%;
   display: grid; place-items: center;
   color: var(--muted); font-size: 13px; letter-spacing: .06em; text-transform: uppercase;
@@ -242,7 +242,7 @@ dialog[open] { animation: rise .3s ease; }
 
 @media (max-width: 760px) {
   .intro { grid-template-columns: 1fr; gap: 40px; }
-  .portrait { max-width: 220px; order: -1; justify-self: start; margin: 10px 0 0 10px; }
+  .portrait { max-width: 297px; order: -1; justify-self: start; margin: 10px 0 0 10px; }
 }
 
 /* ---------- Detail page ---------- */
@@ -302,3 +302,37 @@ dialog[open] { animation: rise .3s ease; }
 .next strong { font-family: var(--serif); font-weight: 400; font-size: 20px; }
 .next a:hover strong { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
 .item-media figure video { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; background: var(--tea); display: block; }
+
+/* ---------- Write-up extras: key phrases, sub-heads, tables, inline figures ---------- */
+.item-body .key {
+  text-decoration: underline; text-decoration-color: var(--line);
+  text-decoration-thickness: 1.5px; text-underline-offset: 4px;
+}
+.item-body a { text-decoration-color: var(--line); text-underline-offset: 3px; }
+.item-body a:hover { background: var(--tea); }
+.item-body h3 {
+  font-family: var(--sans, inherit); font-size: 13px; font-weight: 600;
+  letter-spacing: .07em; text-transform: uppercase; color: var(--muted);
+  margin: 26px 0 10px;
+}
+.item-body h3:first-of-type { margin-top: 6px; }
+.data-table { margin: 22px 0 28px; }
+.data-table figcaption, .inline-fig figcaption { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
+.inline-fig figcaption { margin: 10px 0 0; }
+.table-scroll { overflow-x: auto; border: 1px solid var(--tea-mid); border-radius: 6px; }
+.data-table table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.data-table th, .data-table td { padding: 8px 12px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--tea-mid); }
+.data-table th:first-child, .data-table td:first-child { text-align: left; }
+.data-table thead th { background: var(--tea); font-weight: 600; font-size: 12px; letter-spacing: .03em; color: var(--ink); }
+.data-table tbody tr:last-child > * { border-bottom: 0; }
+.data-table tbody th { font-weight: 500; }
+.data-table .table-note { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+.inline-fig { margin: 22px 0 30px; }
+.inline-fig .fig-img img { display: block; width: 100%; border-radius: 6px; border: 1px solid var(--tea-mid); background: #fff; }
+.inline-fig.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.inline-fig.pair figcaption { grid-column: 1 / -1; margin-top: 0; }
+.inline-fig.pair .fig-img img { aspect-ratio: 4 / 3; object-fit: cover; }
+.inline-fig .fig-img span { display: block; font-size: 13px; color: var(--muted); margin-top: 6px; }
+@media (max-width: 560px) { .inline-fig.pair { grid-template-columns: 1fr; } }
+.item-links a.dl { background: var(--tea); }
+.inline-fig:not(.pair) .fig-img img { max-height: 560px; object-fit: contain; }
