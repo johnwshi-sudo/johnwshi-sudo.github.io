@@ -28,11 +28,14 @@ const STORY = {
     {
       h: "",
       body: [
-        "“When I pour this liquid into this liquid, a solid will form.” My first thought was, no way. Apparently, yes way.",
-        "My high school background was all computer science and electrical engineering, until that one reaction. I couldn’t experiment with chemicals at home for safety reasons, so I built an instrument to measure chemistry instead: a prism spectrophotometer that splits light into a spectrum I can read.",
-        "When I later spent weeks identifying unknown compounds with a 22-method testing matrix, I kept asking why each substance behaved the way it did, and how its molecules and ions interacted with each reagent. That question is what pulled me toward chemical engineering.",
-        "I also studied cancer biology to better understand my mother’s battle with cancer. The most frustrating part was realizing I could learn all of it on paper and still be powerless to help. Thankfully, she is close to beating it, but many families won’t get that outcome. That is why I care so much about pharmaceutical science and research that reaches real patients.",
-        "I came to chemistry through one reaction and to engineering through code. Now I’m looking for the places where the two meet, from the lab bench to drug-discovery software.",
+        "“With these powders and liquids, we’re going to synthesize aspirin.” Immediately, I thought, “No way.”",
+        "Apparently, yes way.",
+        "If such a fundamental drug can be made this easily, then imagine all the thousands of other, undiscovered chemicals that hold the potential to cure the world’s most pressing diseases.",
+        "That question became even more real when my own family began to have medical issues. Desperate, I hoped to find answers by venturing into a cancer biology course. I soon found out that I could know all of cancer biology on paper, yet still be powerless in real life.",
+        "That realization brought me to where I am now: chemistry. My genuine passion is to direct the forces of nature for impact. Chemistry is the science of physical molecules, interesting reactions, bodily pathways and chemical mechanisms that can all be leveraged to, essentially, do good for the world. That is what lights my fire.",
+        "Whether it’s transport, food, energy, agriculture or pharmaceuticals, I am open to any field that harnesses chemistry’s potential for good, with a primary focus on wet-lab research and chemical synthesis. Today, I am looking for opportunities to translate lab-scale discoveries into scalable solutions, particularly in pharmaceuticals and therapeutics.",
+        "The desire to uncover revolutionary compounds continues to linger. Luckily, chemical engineering is the exact solution. It’s what brought hope to our home, and what I hope to extend to families just like mine.",
+        "Thank you for reading my story.",
       ],
     },
   ],
@@ -90,11 +93,11 @@ const CONTENT = {
           body: [
             { list: [
               "Invest Detroit sent us redacted client documents along with their own Investment Summaries for those clients. However, __four of the five sample PDFs were image-only scans with no text layer__, so normal parsing returned nothing. We switched to having Claude read each page as an image. To make that reliable, the team went through every PDF by hand, cleaned up pages so they were fully legible, and in the process learned Invest Detroit’s methods line by line.",
-              "Invest Detroit wanted each client’s numbers compared against NAICS industry data to make sure they were realistic and not fabricated. That data changes over time, which would make a hard-coded comparison go stale. We __built an agent into the software__ that checks for the newest data, plus a cross-referencing step that looks up recent news, so the comparison stays current.",
+              "Invest Detroit wanted each client’s numbers compared against NAICS industry data to make sure they were realistic and not fabricated. That data changes over time, which would make a hard-coded comparison go stale. We __built an agent into the software__ that looks up the most recent NAICS data each time it runs, so the comparison stays current.",
               "__Invest Detroit’s own sample memos had spreadsheet errors.__ A “Net Margin” row repeated Gross Margin, a cash-flow row pointed at the real-estate-tax row, and some labeled percentages didn’t match their math (a “10%” contingency was really 8.8%). Instead of copying those mistakes, the tool computes the correct value and documents the difference.",
               "Several inputs the memos depend on, like the debt schedule, appraisal and credit reports, __weren’t in the documents at all__. Rather than let the model fill them in, we made them underwriter inputs on their own tab.",
               "We had to __reverse-engineer Invest Detroit’s exact methods__, like how they compute EBITDA, debt service and break-even sales, until the tool matched their numbers to the dollar.",
-              "Because this is software meant for real client data, security mattered. We first had the software delete documents right after processing and added a Duo Mobile security check. Then we found it was still keeping a history of past analyses, so the team dug through the source code __to find and change how the software kept memory of client data__.",
+              "Because this is software meant for real client data, security mattered. We had the software delete documents after processing (Invest Detroit is adding its own security layer on top). Then we found it was still keeping a history of past analyses, so the team dug through the source code __to find and change how the software kept memory of client data__.",
             ] },
           ],
         },
@@ -126,7 +129,8 @@ const CONTENT = {
       video: "images/alginate.mp4",
       facts: [
         ["When", "Sep 2026 – Present"],
-        ["Team", "Mialie Arbelius, Lily Chang, Finn Moore, Luca Pannozzo, John Shi"],
+        ["Team", "J. Shi and four teammates (Research with Respect)"],
+        ["My role", "Hands-on in all three labs, the analysis and the report"],
         ["Methods", "Alginate gelation, UV-Vis spectrophotometry, serial dilution, ImageJ"],
         ["Product name", "Sipple™: your drink, your dose"],
       ],
@@ -167,7 +171,7 @@ const CONTENT = {
               { src: "images/alginate-diffusion-tubes.jpg", caption: "Three beads per tube, releasing dye" },
               { src: "images/alginate-spectro.jpg", caption: "Cuvettes loaded in the spectrophotometer" },
             ] },
-            "I co-authored the 20-page Phase 1 report (linked at the top) and the Phase 2 proposal.",
+            "I was hands-on in all three labs and contributed to every part of the project, from bead synthesis and measurements to the data analysis. I co-authored the 20-page Phase 1 report (linked at the top) and the Phase 2 proposal.",
           ],
         },
         {
@@ -350,13 +354,12 @@ const CONTENT = {
       image: "images/unknown-flame-tests.jpg",
       facts: [
         ["When", "Mar – Apr 2025"],
-        ["Result", "3 of 4 unknowns identified"],
+        ["Result", "3 of 4 identified, incl. lithium carbonate and citric acid"],
         ["Candidates", "40 compounds"],
         ["Methods", "22-test qualitative matrix"],
       ],
       links: [
-        { label: "Candidate database (.xlsx)", url: "docs/unknowns-candidate-database.xlsx", download: true },
-        { label: "Our test results (.xlsx)", url: "docs/unknowns-test-results.xlsx", download: true },
+        { label: "Our candidate spreadsheet (.xlsx)", url: "docs/unknowns-candidate-database.xlsx", download: true },
       ],
       sections: [
         {
@@ -368,7 +371,7 @@ const CONTENT = {
         {
           h: "How we approached it",
           body: [
-            "Our team built a spreadsheet with every candidate’s formula, molar mass, bonding type, expected flame color, water and ethanol solubility, pH and conductivity, then __designed a 22-method testing matrix__ to tell them apart. Both spreadsheets are linked at the top of this page. The tests included:",
+            "Our team built a spreadsheet with every candidate’s formula, molar mass, bonding type, expected flame color, water and ethanol solubility, pH and conductivity, then __designed a 22-method testing matrix__ to tell them apart. The spreadsheet is linked at the top of this page. The tests included:",
             { list: [
               "Flame tests for the metal ion",
               "Solubility in water and ethanol, conductivity, and pH with strips, universal indicator, bromothymol blue and phenolphthalein",
@@ -455,6 +458,8 @@ const CONTENT = {
               "Targets, evidence and candidates are nodes in a Jac graph, and a Jac walker traverses it and records its route",
             ] },
             "Refinement is bounded: up to four improving rounds, stopping early when no valid or better molecule is found.",
+            { img: "images/asterion-landing.jpg", caption: "The starting screen: enter a target (here EGFR in non-small cell lung cancer), its pathway, and a seed molecule as SMILES." },
+            { img: "images/asterion-jac-graph.jpg", caption: "The live Jac graph after a run. The walker goes from the target to its KEGG and DGIdb evidence, then down the chain of candidates derived from the seed." },
           ],
         },
         {
@@ -528,7 +533,7 @@ const CONTENT = {
         {
           h: "Where it stands",
           body: [
-            "The optics work: the housing produces a visible spectrum. What’s missing is the detector and calibration needed to turn that spectrum into real absorbance numbers, so __I don’t have measurements or conclusions to report yet__. I’ve put the project on hold while I focus on lab research, and I’m keeping it here because of what building it taught me.",
+            "The optics work: the housing projects a visible rainbow spectrum. I don’t have a photo of it, because holding the light source, housing and prism in alignment while taking the picture is a two-person job and I built this alone. What’s missing is the detector and calibration needed to turn that spectrum into real absorbance numbers, so __I don’t have measurements or conclusions to report yet__. I’ve put the project on hold while I focus on lab research, and I’m keeping it here because of what building it taught me.",
           ],
         },
         {
@@ -556,32 +561,44 @@ const CONTENT = {
       title: "ChemE Car",
       blurb: "Gathering chameleon time-based reaction data.",
       summary: "Timing chemical reactions precisely enough to tell a car exactly when to stop.",
-      image: "",
+      image: "images/cheme-chameleon.jpg",
+      video: "images/cheme-chameleon.mp4",
       facts: [
         ["When", "Sep 2026 – Present"],
         ["Team", "University of Michigan ChemE Car, stopping subteam"],
         ["Reactions", "Chemical chameleon, ethyl acetate saponification, traffic light"],
-        ["My trials", "50+ chameleon runs"],
+        ["Data", "30+ chameleon runs by me, 500+ by the team"],
       ],
       sections: [
         {
           h: "Overview",
           body: [
             "In ChemE Car competitions, a shoebox-sized car has to travel a set distance and stop, and both the power and the stopping have to come from chemical reactions. On the stopping subteam, our job is the “brakes”: __a reaction whose timing we know well enough to stop the car at the right moment__.",
-            "This year we’ve focused on the __chemical chameleon reaction__, where potassium permanganate, sugar and sodium hydroxide in water change color in stages from dark purple to yellow. A wavelength detector the team calls “valve” reads those color changes, and the chassis team converts that data into timing for the car’s brakes.",
-            "I’ve run __50+ chameleon trials__ so far, timing its color changes with “valve” and measuring the heat released by ethyl acetate saponification, so that __the reactions line up with the car’s internal timer__. We’ve also started testing the “traffic light” reaction.",
+            "This year we’ve focused on the __chemical chameleon reaction__, where potassium permanganate, glucose and sodium hydroxide in water change color in stages, from purple to blue to green to honeycomb yellow. A wavelength detector the team calls “valve” reads those color changes, and the chassis team converts that data into timing for the car’s brakes.",
+            "I’ve run __30+ chameleon trials__ so far, timing its color changes with “valve” and measuring the heat released by ethyl acetate saponification, so that __the reactions line up with the car’s internal timer__. We’ve also started testing the traffic light reaction.",
           ],
         },
         {
           h: "The chameleon reaction",
           body: [
-            "Sugar reduces potassium permanganate in a basic solution, and the manganese steps down through oxidation states, so the color shifts from purple through blue and green to yellow. __We pour the top solution into the bottom solution, time how long it takes to reach green and then yellow, and repeat across different sugar concentrations.__ That gives a curve the team can use to pick the right concentration for a given distance.",
+            "Glucose reduces potassium permanganate in a basic solution. As the manganese steps down through its oxidation states, the color shifts from purple to blue to green to honeycomb yellow. __We pour the top solution into the bottom solution, time how long it takes to reach green and then yellow, and repeat across different glucose concentrations.__ That gives a curve the team can use to pick the right concentration for a given distance.",
+            "The video at the bottom of this page shows three glucose and NaOH mixes side by side, from 9 g to 30 g of glucose. The jar with the most glucose reaches yellow first.",
+            { imgs: [
+              { src: "images/cheme-valve-run1a.png", caption: "“valve” readings from one chameleon run" },
+              { src: "images/cheme-valve-run4a.png", caption: "“valve” readings from a second run" },
+            ], caption: "Each colored line is one wavelength channel of “valve” over time (milliseconds). As the solution changes color, the light reaching each channel rises or falls, then levels off once the reaction finishes." },
           ],
         },
         {
           h: "Ethyl acetate saponification",
           body: [
             "Ethyl acetate reacts with sodium hydroxide and releases heat, so instead of watching for a color, we track the temperature with a probe and time how long the solution takes to warm by a set amount.",
+          ],
+        },
+        {
+          h: "The traffic light reaction",
+          body: [
+            "Our newest candidate uses __indigo carmine, glucose and sodium hydroxide__. As glucose uses up the dissolved oxygen, the indicator steps from green to red to yellow, much like a traffic light. Like the chameleon, we time each color change across concentrations to see whether it gives the car a more reliable stopping signal.",
           ],
         },
         {
