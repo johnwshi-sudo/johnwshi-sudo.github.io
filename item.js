@@ -166,15 +166,35 @@
   const media = $("item-media");
   // Hide a video whose file isn't uploaded yet instead of showing a broken player
   const dropIfMissing = (v, box) => v.addEventListener("error", () => {
-    box.remove();
+    const w = v.closest(".zoom-wrap");
+    if (box === v && w) w.remove(); else box.remove();
     if (!media.children.length) media.remove();
   });
   if (item.video) {
     const v = el("video");
     v.controls = true; v.muted = true; v.playsInline = true; v.preload = "metadata";
+    if (item.videoCaption) v.setAttribute("aria-label", item.videoCaption);
+    media.appendChild(v);
+    if (item.videoCaption) {
+      const vc = el("p", "video-cap", item.videoCaption);
+      media.appendChild(vc);
+      v.addEventListener("error", () => vc.remove());
+    }
     dropIfMissing(v, v);
     v.src = item.video;
-    media.appendChild(v);
+  }
+  if (item.youtube) {
+    // { id, caption } embedded with YouTube's privacy-enhanced player
+    const f = el("figure", "yt");
+    const frame = el("iframe");
+    frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(item.youtube.id)}`;
+    frame.title = item.youtube.caption || item.title;
+    frame.loading = "lazy";
+    frame.allow = "accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen";
+    frame.allowFullscreen = true;
+    f.appendChild(frame);
+    if (item.youtube.caption) f.appendChild(el("figcaption", "", item.youtube.caption));
+    media.appendChild(f);
   }
   (item.gallery || []).forEach((g) => {
     const fig = el("figure");
@@ -192,6 +212,70 @@
     media.appendChild(fig);
   });
   if (!media.children.length) media.remove();
+
+  // Click-to-zoom: every photo, figure and video on the page opens large
+  const box = el("div", "lightbox");
+  box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true");
+  box.setAttribute("aria-label", "Enlarged view");
+  const shut = el("button", "lightbox-close", "×");
+  shut.setAttribute("aria-label", "Close");
+  const stage = el("div", "lightbox-stage");
+  const cap = el("p", "lightbox-cap");
+  box.append(shut, stage, cap);
+  document.body.appendChild(box);
+  let lastFocus = null;
+  const closeBox = () => {
+    box.classList.remove("open");
+    document.body.classList.remove("no-scroll");
+    stage.querySelectorAll("video").forEach((v) => v.pause());
+    stage.textContent = "";
+    if (lastFocus) lastFocus.focus();
+  };
+  const openBox = (node, caption) => {
+    lastFocus = document.activeElement;
+    stage.textContent = "";
+    stage.appendChild(node);
+    cap.textContent = caption || "";
+    box.classList.add("open");
+    document.body.classList.add("no-scroll");
+    shut.focus();
+  };
+  box.addEventListener("click", (e) => { if (e.target === box || e.target === stage) closeBox(); });
+  shut.addEventListener("click", closeBox);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && box.classList.contains("open")) closeBox(); });
+
+  const captionFor = (node) => {
+    if (node.tagName === "VIDEO" && node.getAttribute("aria-label")) return node.getAttribute("aria-label");
+    const fig = node.closest("figure, .fig-img");
+    const c = fig && fig.querySelector("figcaption, span");
+    return (c && c.textContent) || node.alt || "";
+  };
+  document.querySelectorAll(".item-hero img, .item-body img, .item-media img").forEach((img) => {
+    img.classList.add("zoomable");
+    img.tabIndex = 0;
+    const go = () => {
+      const big = el("img"); big.src = img.currentSrc || img.src; big.alt = img.alt;
+      openBox(big, captionFor(img));
+    };
+    img.addEventListener("click", go);
+    img.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
+  });
+  document.querySelectorAll(".item-media video").forEach((v) => {
+    const wrap = el("div", v.parentElement === media ? "zoom-wrap full" : "zoom-wrap");
+    v.replaceWith(wrap);
+    wrap.appendChild(v);
+    const b = el("button", "zoom-btn", "⤢ Enlarge");
+    b.setAttribute("aria-label", "Enlarge video");
+    b.addEventListener("click", () => {
+      const big = el("video");
+      big.src = v.currentSrc || v.src; big.controls = true; big.muted = true; big.playsInline = true;
+      big.currentTime = v.currentTime;
+      v.pause();
+      openBox(big, captionFor(v));
+      big.play().catch(() => {});
+    });
+    wrap.appendChild(b);
+  });
 
   // Previous / next in the same section
   const next = $("next");
