@@ -1,8 +1,17 @@
 // ---------- Home page: build the cards from content.js ----------
-function setImage(el, src) {
+function setImage(el, src, stat) {
   if (src) {
     el.style.backgroundImage = `url("${src}")`;
     el.textContent = "";
+  } else if (stat) {
+    // No photo yet: show the hobby's number instead of an empty box
+    el.classList.add("stat");
+    el.textContent = "";
+    const v = document.createElement("strong");
+    v.textContent = stat.value;
+    const l = document.createElement("span");
+    l.textContent = stat.label;
+    el.append(v, l);
   } else {
     el.style.backgroundImage = "";
     el.textContent = "Image";
@@ -22,7 +31,7 @@ document.querySelectorAll("[data-list]").forEach((grid) => {
         <p class="blurb"></p>
         <span class="more">Read more <span aria-hidden="true">→</span></span>
       </div>`;
-    setImage(card.querySelector(".card-image"), item.image);
+    setImage(card.querySelector(".card-image"), item.image, item.stat);
     card.querySelector(".tagline").textContent = item.tagline || "";
     card.querySelector("h3").textContent = item.title;
     card.querySelector(".blurb").textContent = item.blurb;

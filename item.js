@@ -84,7 +84,7 @@
   if (item.image) {
     const img = el("img"); img.src = item.image; img.alt = item.title;
     hero.appendChild(img);
-  } else if (group) {
+  } else if (group && group !== "hobbies") {
     hero.classList.add("empty");
     hero.textContent = "Image";
   } else {
@@ -99,6 +99,13 @@
     (s.body || []).forEach((b) => {
       if (typeof b === "string") sec.appendChild(rich("p", b));
       else if (b.h3) sec.appendChild(el("h3", "", b.h3));
+      else if (b.todo) {
+        // Placeholder for text that still needs writing
+        const n = el("p", "todo");
+        n.appendChild(el("span", "", "To fill in"));
+        n.appendChild(document.createTextNode(b.todo));
+        sec.appendChild(n);
+      }
       else if (b.list) {
         const ul = el("ul");
         b.list.forEach((li) => ul.appendChild(rich("li", li)));
