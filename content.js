@@ -831,7 +831,7 @@ const CONTENT = {
         {
           h: "Making LB agar plates",
           body: [
-            "LB (lysogeny broth) agar is the gel that bacteria are grown on. The lab uses the plates to grow and isolate cells, so __a single contaminant can ruin someone’s experiment__. I was surprised by how far the lab goes to keep them clean, further than any lab I’d worked in before.",
+            "LB agar is LB (lysogeny broth, the nutrients) mixed with agar (the gel that sets it), and it’s what bacteria are grown on. The lab uses the plates to grow and isolate cells, so __a single contaminant can ruin someone’s experiment__. I was surprised by how far the lab goes to keep them clean, further than any lab I’d worked in before.",
             { list: [
               "**No spatulas.** Normally you’d scoop the broth powder with a spatula. Here it’s poured straight into the weigh boat, so a spatula can’t carry anything in.",
               "**The autoclave does the mixing.** Instead of stirring the broth powder in by hand, the bottle goes into the autoclave, which __dissolves it evenly and sterilizes it in the same step__.",
@@ -839,6 +839,7 @@ const CONTENT = {
               "**Don’t reach over the plates.** While the agar sets, nobody moves their arms above the open plates, and you even __limit your breathing__ over them. That one caught me off guard.",
             ] },
             { img: "images/collins-agar-plates.jpg", caption: "A full bench of LB agar plates I poured, left to set with their lids beside them." },
+            "Once the plates set at room temperature, they’re stored in the __cold room__. Later, the lab adds the antibiotic __carbenicillin__ so that only bacteria carrying a resistance gene can grow, which is how cells with the desired trait get selected.",
             "My supervisor taught me the whole process. The video at the bottom of this page shows it.",
           ],
         },
@@ -937,7 +938,7 @@ const CONTENT = {
             { img: "images/bu-lab-drawing.jpg", caption: "Drawing a polygon outline around a lesion on the tibia." },
             { h3: "5. The flood fill grabbed the wrong pixels" },
             "**Problem:** the first web version filled __every pixel at or below the target brightness__, not just the connected lesion, so measurements came out far too large.",
-            "**Fix:** I reworked the fill to only spread through connected pixels inside the outline that pass the threshold, then used the AI agent over many rounds of testing on __de-identified MRI scans__ to refine it. The estimates ended up __visually more accurate__ than the old desktop version.",
+            "**Fix:** I reworked the fill to only spread through connected pixels inside the outline that pass the threshold, then used the AI agent over many rounds of testing on __hundreds of de-identified DICOM scans__ to refine it. Many of those scans came with reference data marking exactly which pixels belong to each BML, which gave the estimates something concrete to be checked against. The estimates ended up __visually more accurate__ than the old desktop version.",
             { img: "images/bu-lab-marked.jpg", caption: "Three calculated BMLs, one per bone, each in its own color." },
             { h3: "6. Keeping patient data private" },
             "**Problem:** patient MRI scans can’t be uploaded to an outside server, but a web app normally works by uploading files.",
