@@ -180,6 +180,13 @@
       media.appendChild(vc);
       v.addEventListener("error", () => vc.remove());
     }
+    if (item.videoPoster) v.poster = item.videoPoster;
+    if (item.videoCaptions) {
+      // WebVTT captions, shown by default since the video plays muted
+      const t = el("track");
+      t.kind = "captions"; t.srclang = "en"; t.label = "English"; t.src = item.videoCaptions; t.default = true;
+      v.appendChild(t);
+    }
     dropIfMissing(v, v);
     v.src = item.video;
   }
@@ -269,6 +276,7 @@
     b.addEventListener("click", () => {
       const big = el("video");
       big.src = v.currentSrc || v.src; big.controls = true; big.muted = true; big.playsInline = true;
+      v.querySelectorAll("track").forEach((t) => big.appendChild(t.cloneNode()));
       big.currentTime = v.currentTime;
       v.pause();
       openBox(big, captionFor(v));
