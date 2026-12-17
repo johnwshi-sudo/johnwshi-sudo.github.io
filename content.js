@@ -772,136 +772,16 @@ const CONTENT = {
     },
   ],
 
-  // Hobbies use the same fields as above, plus:
-  // stat:  { value, label } the big number on the card, e.g. { value: "V4", label: "best climb" }
-  // { todo: "..." } inside a body list shows a dashed "To fill in" note.
-  //        Replace each one with your own words, then delete it.
+  // Hobbies are a compact list on the home page (no detail pages).
+  // name:  hobby name
+  // stat:  { value, label } the small highlight on the right (optional)
+  // line:  one or two sentences (optional, leave "" to show just the name)
+  // link:  { label, url } optional small link (e.g. a Beli profile)
   hobbies: [
-    {
-      id: "basketball",
-      tagline: "Hobby",
-      title: "Basketball",
-      blurb: "Recreationally with friends.",
-      stat: { value: "Pickup", label: "with friends" },
-      image: "",
-      facts: [
-        ["How often", "To fill in"],
-        ["Where", "To fill in"],
-      ],
-      sections: [
-        { h: "How I got into it", body: [{ todo: "When did you start playing, and who got you into it?" }] },
-        { h: "How I play now", body: [
-          "I play recreationally with friends.",
-          { todo: "Where do you usually play (intramurals, a campus gym, a court back home)? What position or role do you end up in?" },
-        ] },
-        { h: "What it’s taught me", body: [{ todo: "One or two sentences on what basketball gives you, on or off the court." }] },
-      ],
-      gallery: [],
-    },
-    {
-      id: "weightlifting",
-      tagline: "Hobby",
-      title: "Weightlifting",
-      blurb: "5 years. Love coaching my peers.",
-      stat: { value: "5 yrs", label: "of lifting" },
-      image: "",
-      facts: [
-        ["Lifting since", "About 5 years"],
-        ["Training split", "To fill in"],
-      ],
-      sections: [
-        { h: "How I got into it", body: [{ todo: "What got you started 5 years ago?" }] },
-        { h: "Coaching my peers", body: [
-          "Over five years of lifting, the part I’ve come to love most is coaching my peers.",
-          { todo: "Who have you coached, and what do you usually help them with (form, programming, sticking with it)? A specific person or moment works well here." },
-        ] },
-        { h: "Numbers", body: [{ todo: "Optional: any lifts or milestones you’re proud of (for example squat, bench, deadlift). Leave this section out if you’d rather not share numbers." }] },
-      ],
-      gallery: [],
-    },
-    {
-      id: "climbing",
-      tagline: "Hobby",
-      title: "Rock Climbing",
-      blurb: "Relatively new. Best climb is a V4.",
-      stat: { value: "V4", label: "best climb" },
-      image: "",
-      facts: [
-        ["Started", "To fill in"],
-        ["Best climb", "V4"],
-        ["Where", "To fill in"],
-      ],
-      sections: [
-        { h: "How I got into it", body: [
-          "I’m still relatively new to climbing.",
-          { todo: "When did you start, and which gym or crag do you climb at?" },
-        ] },
-        { h: "My first V4", body: [{ todo: "Tell the story of sending your best climb: how many tries, what the hard move was." }] },
-        { h: "What’s next", body: [{ todo: "Your next goal, for example your first V5 or climbing outdoors." }] },
-      ],
-      gallery: [],
-    },
-    {
-      id: "skiing",
-      tagline: "Hobby",
-      title: "Skiing",
-      blurb: "Every winter, still trying to get my first black diamond.",
-      stat: { value: "0", label: "black diamonds, so far" },
-      image: "",
-      facts: [
-        ["When", "Every winter"],
-        ["Favorite mountain", "To fill in"],
-      ],
-      sections: [
-        { h: "Every winter", body: [
-          "I ski every winter, and I’m still working toward my first black diamond.",
-          { todo: "Where do you usually go, and who do you go with?" },
-        ] },
-        { h: "Chasing the black diamond", body: [{ todo: "What’s stopping you so far, and what are you working on to get there?" }] },
-      ],
-      gallery: [],
-    },
-    {
-      id: "piano",
-      tagline: "Hobby",
-      title: "Piano",
-      blurb: "Returning after 2 years, playing songs I enjoy.",
-      stat: { value: "2 yrs", label: "away, now back" },
-      image: "",
-      facts: [
-        ["Playing since", "To fill in"],
-        ["Currently learning", "To fill in"],
-      ],
-      sections: [
-        { h: "Coming back to it", body: [
-          "After two years away, I’m back at the piano, this time playing songs I actually enjoy.",
-          { todo: "How long did you play before the break, and what brought you back?" },
-        ] },
-        { h: "What I’m playing", body: [{ todo: "A few songs you’re learning or love playing. A short video would be great here." }] },
-      ],
-      gallery: [],
-    },
-    {
-      id: "food",
-      tagline: "Hobby · on Beli",
-      title: "Food Blogging",
-      blurb: "Ranked over 90 restaurants and top 5% in Copenhagen on Beli.",
-      stat: { value: "90+", label: "restaurants ranked" },
-      image: "",
-      facts: [
-        ["Restaurants ranked", "90+"],
-        ["Beli ranking", "Top 5% in Copenhagen"],
-      ],
-      links: [],
-      sections: [
-        { h: "How I rank", body: [
-          "I’ve ranked over 90 restaurants on Beli and am in the top 5% of reviewers in Copenhagen.",
-          { todo: "How did you start, and how do you decide where a place lands in your rankings?" },
-        ] },
-        { h: "My top picks", body: [{ todo: "Your top 3 to 5 restaurants, with one line each on what to order." }] },
-        { h: "Beli link", body: [{ todo: "Paste your Beli profile link if you want a button to it at the top of this page." }] },
-      ],
-      gallery: [],
-    },
+    { name: "Weightlifting", stat: { value: "5 yrs", label: "of lifting" }, line: "Five years in, and the part I love most is coaching my peers." },
+    { name: "Rock climbing", stat: { value: "V4", label: "best climb" }, line: "Still relatively new to it, with a V4 as my best climb so far." },
+    { name: "Food: baking and Beli", stat: { value: "90+", label: "restaurants ranked" }, line: "I’ve ranked over 90 restaurants on Beli, and I’m in the top 5% of reviewers in Copenhagen. I also bake." },
+    { name: "Running", line: "" },
+    { name: "Piano", stat: { value: "2 yrs", label: "away, now back" }, line: "Back at it after two years, playing songs I actually enjoy." },
   ],
 };

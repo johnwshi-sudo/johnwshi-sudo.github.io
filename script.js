@@ -1,17 +1,8 @@
 // ---------- Home page: build the cards from content.js ----------
-function setImage(el, src, stat) {
+function setImage(el, src) {
   if (src) {
     el.style.backgroundImage = `url("${src}")`;
     el.textContent = "";
-  } else if (stat) {
-    // No photo yet: show the hobby's number instead of an empty box
-    el.classList.add("stat");
-    el.textContent = "";
-    const v = document.createElement("strong");
-    v.textContent = stat.value;
-    const l = document.createElement("span");
-    l.textContent = stat.label;
-    el.append(v, l);
   } else {
     el.style.backgroundImage = "";
     el.textContent = "Image";
@@ -31,13 +22,48 @@ document.querySelectorAll("[data-list]").forEach((grid) => {
         <p class="blurb"></p>
         <span class="more">Read more <span aria-hidden="true">→</span></span>
       </div>`;
-    setImage(card.querySelector(".card-image"), item.image, item.stat);
+    setImage(card.querySelector(".card-image"), item.image);
     card.querySelector(".tagline").textContent = item.tagline || "";
     card.querySelector("h3").textContent = item.title;
     card.querySelector(".blurb").textContent = item.blurb;
     grid.appendChild(card);
   });
 });
+
+// ---------- Hobbies: a compact list, no detail pages ----------
+const hobbyList = document.getElementById("hobby-list");
+if (hobbyList) {
+  (CONTENT.hobbies || []).forEach((h) => {
+    const li = document.createElement("li");
+    li.className = "hobby reveal";
+    const main = document.createElement("div");
+    main.className = "hobby-main";
+    const name = document.createElement("h3");
+    name.textContent = h.name;
+    main.appendChild(name);
+    if (h.line) {
+      const p = document.createElement("p");
+      p.textContent = h.line;
+      main.appendChild(p);
+    }
+    if (h.link) {
+      const a = document.createElement("a");
+      a.href = h.link.url; a.target = "_blank"; a.rel = "noopener";
+      a.textContent = h.link.label + " ↗";
+      main.appendChild(a);
+    }
+    li.appendChild(main);
+    if (h.stat) {
+      const st = document.createElement("div");
+      st.className = "hobby-stat";
+      const v = document.createElement("strong"); v.textContent = h.stat.value;
+      const l = document.createElement("span"); l.textContent = h.stat.label;
+      st.append(v, l);
+      li.appendChild(st);
+    }
+    hobbyList.appendChild(li);
+  });
+}
 
 const yearEl = document.getElementById("year");
 if (yearEl) yearEl.textContent = new Date().getFullYear();

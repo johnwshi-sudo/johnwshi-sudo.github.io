@@ -91,9 +91,6 @@
     hero.remove();
   }
 
-  // Hobbies without a photo skip the empty cover box
-  if (group === "hobbies" && !item.image) hero.remove();
-
   // Write-up
   const body = $("item-body");
   (item.sections || []).forEach((s) => {
@@ -102,13 +99,6 @@
     (s.body || []).forEach((b) => {
       if (typeof b === "string") sec.appendChild(rich("p", b));
       else if (b.h3) sec.appendChild(el("h3", "", b.h3));
-      else if (b.todo) {
-        // Placeholder for text that still needs writing
-        const n = el("p", "todo");
-        n.appendChild(el("span", "", "To fill in"));
-        n.appendChild(document.createTextNode(b.todo));
-        sec.appendChild(n);
-      }
       else if (b.list) {
         const ul = el("ul");
         b.list.forEach((li) => ul.appendChild(rich("li", li)));
