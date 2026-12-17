@@ -394,4 +394,3 @@ body.no-scroll { overflow: hidden; }
 .item-media .yt { grid-column: 1 / -1; margin: 0; }
 .item-media .yt iframe { display: block; width: min(100%, 380px); aspect-ratio: 9 / 16; border: 0; border-radius: 6px; background: var(--tea); margin: 0 auto; }
 .item-media .yt figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; text-align: center; }
-
