@@ -84,12 +84,15 @@
   if (item.image) {
     const img = el("img"); img.src = item.image; img.alt = item.title;
     hero.appendChild(img);
-  } else if (group && group !== "hobbies") {
+  } else if (group) {
     hero.classList.add("empty");
     hero.textContent = "Image";
   } else {
     hero.remove();
   }
+
+  // Hobbies without a photo skip the empty cover box
+  if (group === "hobbies" && !item.image) hero.remove();
 
   // Write-up
   const body = $("item-body");
