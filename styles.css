@@ -301,7 +301,7 @@ dialog[open] { animation: rise .3s ease; }
 .next span { font-size: 13px; color: var(--muted); }
 .next strong { font-family: var(--serif); font-weight: 400; font-size: 20px; }
 .next a:hover strong { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
-.item-media figure video { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; background: var(--tea); display: block; }
+.item-media figure video { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; border-radius: 6px; background: var(--tea); display: block; }
 
 /* ---------- Write-up extras: key phrases, sub-heads, tables, inline figures ---------- */
 .item-body .key {
@@ -375,3 +375,4 @@ body.no-scroll { overflow: hidden; }
 .item-media .yt { grid-column: 1 / -1; margin: 0; }
 .item-media .yt iframe { display: block; width: min(100%, 380px); aspect-ratio: 9 / 16; border: 0; border-radius: 6px; background: var(--tea); margin: 0 auto; }
 .item-media .yt figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; text-align: center; }
+.hero-cap { font-size: 13px; color: var(--muted); margin: 8px 0 0; }

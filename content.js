@@ -979,20 +979,67 @@ const CONTENT = {
       tagline: "Leadership · Head proofreader and publisher",
       title: "Mandarin Translation Book Initiative",
       blurb: "Translated 15 books for foreign elementary school students.",
-      summary: "Translated and published 15 curriculum books for elementary students learning in a new language.",
-      image: "",
+      summary: "Translated, narrated and published 15 children’s books in Mandarin, so kindergarteners who speak Mandarin at home could hear stories they understand.",
+      imageCaption: "Our Mandarin IV class with the finished books at Miller Elementary. Photo: Melissa Boylan, WA Ghostwriter.",
+      image: "images/mandarin-students.jpg",
       facts: [
         ["When", "Jan – Apr 2025"],
-        ["For", "Rita E. Miller School"],
+        ["For", "Rita E. Miller Elementary School, Westford, MA"],
+        ["Team", "Westford Academy Mandarin IV class, about 15 students"],
+        ["My role", "Head proofreader and publisher"],
+      ],
+      links: [
+        { label: "WA Ghostwriter article", url: "https://waghostwriter.com/108468/features/a-story-they-can-understand-bringing-mandarin-into-classrooms/" },
       ],
       sections: [
         {
-          h: "Overview",
+          h: "The problem",
           body: [
-            "We translated and published 15 curriculum books for foreign elementary students at Rita E. Miller School. I set up a digital publishing platform and a QR-code system so families could open each book online.",
-            "As head proofreader and publisher, I led a team of student translators, running review meetings and feedback rounds to resolve translation issues and keep every book consistent.",
+            "Miller Elementary has a large number of students who __speak only Mandarin at home__. Many start kindergarten not understanding what anyone around them is saying, which makes the first year of school hard and isolating.",
+            "Our Mandarin IV class at Westford Academy set out to give them __stories they could actually understand__, in their own language, using the same picture books their classmates read.",
           ],
         },
+        {
+          h: "What we made",
+          body: [
+            { list: [
+              "Miller lent us books from its own collection. We __translated each story into Mandarin__.",
+              "We __recorded ourselves reading it aloud__ while flipping the real pages on camera, so kids could follow the pictures with the words.",
+              "Each video got a __QR code printed on the book’s cover__. A teacher scans it and the narrated story plays on the classroom screen.",
+              "We delivered __15 books__ around the end of March 2025.",
+            ] },
+            "Three of the finished read-alouds are at the bottom of this page, with sound.",
+          ],
+        },
+        {
+          h: "My role",
+          body: [
+            "As __head proofreader and publisher__, I was the last check before a book went out and the person who got it into kids’ hands.",
+            { list: [
+              "Ran __review meetings and feedback rounds__ with the student translators to fix translation issues and keep wording and tone consistent across all 15 books.",
+              "Set up the __digital publishing platform__ where the videos live.",
+              "Built the __QR-code system__ that links each physical book to its video, and organized it so teachers and families could find every book easily.",
+            ] },
+          ],
+        },
+        {
+          h: "The impact",
+          body: [
+            "Our teacher, Ying Ma, watched two kindergarteners see the videos for the first time. “They [were] super excited, because they heard the audio and saw the video at the same time… you can see the smiles on their faces,” she told the school paper. __“They feel as if this community has a special way to welcome [Mandarin speakers].”__",
+            "It mattered on our side too. Four years of Mandarin classes turned into something that helped real kids, and the books stay at Miller for __incoming students in the years to come__.",
+          ],
+        },
+        {
+          h: "What I learned",
+          body: [
+            "Translating for five-year-olds is harder than it sounds: the Mandarin has to be simple and natural, not word-for-word. Running reviews taught me how to give feedback to classmates, keep a group of translators consistent, and set a quality bar that every book had to meet before it shipped.",
+          ],
+        },
+      ],
+      gallery: [
+        { video: "images/mandarin-llama-llama.mp4", poster: "images/mandarin-llama-llama-poster.jpg", audio: true, caption: "Llama Llama Time to Share, narrated in Mandarin" },
+        { video: "images/mandarin-umbrella.mp4", poster: "images/mandarin-umbrella-poster.jpg", audio: true, caption: "Umbrella, narrated in Mandarin" },
+        { video: "images/mandarin-planted-a-tree.mp4", poster: "images/mandarin-planted-a-tree-poster.jpg", audio: true, caption: "We Planted a Tree, narrated in Mandarin" },
       ],
     },
     {
@@ -1000,36 +1047,141 @@ const CONTENT = {
       tagline: "Volunteer tutoring · Schoolhouse.world",
       title: "SAT Tutor",
       blurb: "100% positive ratings across 18 sessions with students from 7 countries.",
-      image: "",
+      summary: "Taught a four-week SAT Reading & Writing bootcamp on Schoolhouse.world, a free peer-tutoring platform, with my own lessons, tips and flashcards.",
+      image: "images/sat-portfolio.jpg",
       facts: [
-        ["When", "Jul – Sep 2025"],
-        ["Sessions", "18, with students from 7 countries"],
+        ["When", "Jul – Oct 2025"],
+        ["Platform", "Schoolhouse.world (free peer tutoring)"],
+        ["Reach", "18 sessions, 22 hours, 15 learners, 7 countries"],
+        ["Ratings", "35 positive (100%)"],
       ],
-      links: [{ label: "Schoolhouse profile", url: "https://schoolhouse.world/u/660324" }],
+      links: [
+        { label: "Schoolhouse profile", url: "https://schoolhouse.world/u/660324" },
+        { label: "Certification portfolio (PDF)", url: "docs/schoolhouse-portfolio.pdf" },
+        { label: "SAT Words flashcards", url: "https://knowt.com/flashcards/a20dff50-0062-4527-982f-9ab1725d1540" },
+      ],
       sections: [
         {
           h: "Overview",
           body: [
-            "I personalized materials for each group and ran group reviews with my own flashcard sets, which had more than 50 students using them at once. Every rating I received was positive.",
+            "Schoolhouse.world is a free platform where students tutor students over Zoom. I led an __SAT Reading & Writing bootcamp__: four weeks, two 75-minute sessions a week, for small groups of students from around the world.",
+            { table: {
+              caption: "From my Schoolhouse certification portfolio",
+              head: ["Tutoring hours", "Sessions hosted", "Countries reached", "Learners"],
+              rows: [["22 (top 20%)", "18 (top 20%)", "7 (top 20%)", "15"]],
+              note: "__35 positive ratings__ and 16 “super helpful.” Most common feedback: good explanations (14), patient (13), interactive (11), friendly (11), fun (8).",
+            } },
+          ],
+        },
+        {
+          h: "How a session ran",
+          body: [
+            "Every session followed the same rhythm so students always knew what was coming:",
+            { list: [
+              "**Warm-up question** in the chat while people joined, then a quick pulse check on how prep was going.",
+              "**Grammar warm-up** (3–4 minutes) on one rule: periods and semicolons, colons, FANBOYS commas, pronouns, plurals and possessives.",
+              "**Targeted group practice** (30 minutes) on one of the four SAT domains. I’d solve the first problem out loud (“__I do__”), then we’d solve the rest together (“__we do__”), with everyone taking turns sharing their reasoning.",
+              "**Timed practice test** (about 20 minutes), followed by a reflection and a group review of the questions people missed.",
+              "**Next steps:** at least 30 minutes of independent practice on Khan Academy before the next session.",
+            ] },
+            { imgs: [
+              { src: "images/sat-intro.jpg", caption: "My intro slide from day one" },
+              { src: "images/sat-overview.jpg", caption: "The four-week plan" },
+            ] },
+          ],
+        },
+        {
+          h: "Teaching the tricks",
+          body: [
+            "I adapted each deck with strategies that worked for me, written so they’re easy to remember under time pressure:",
+            { list: [
+              "**Information & Ideas:** annotate in your head, abbreviate what doesn’t matter, and skip unfamiliar words.",
+              "**Craft & Structure:** annotate the passage in quick bullets and track positive or negative connotation.",
+              "**Expression of Ideas:** for rhetorical synthesis, __don’t read the notes__ (99% of the time the question tells you what you need). For transitions, annotate both sides and name the relationship before looking at answers.",
+              "**Standard English Conventions:** trust natural reading sense, spot independent vs dependent clauses, and watch for the “they” trick.",
+              "**Test-wide:** answer every question (there’s no guessing penalty), eliminate wrong choices, and be __strict and specific__.",
+            ] },
+            { imgs: [
+              { src: "images/sat-fanboys.jpg", caption: "Grammar warm-up: FANBOYS and commas" },
+              { src: "images/sat-pronouns.jpg", caption: "Grammar warm-up: pronouns" },
+            ] },
+            { imgs: [
+              { src: "images/sat-adaptive.jpg", caption: "How the digital SAT adapts after module 1" },
+              { src: "images/sat-pacing.jpg", caption: "Pacing tips for Bluebook" },
+            ] },
+          ],
+        },
+        {
+          h: "Flashcards",
+          body: [
+            "To build vocabulary between sessions, I made an __SAT Words set of 142 terms__ on Knowt, from “tenuous” to “multifarious.” It’s been __studied by 57 people__ and has a 5.0 rating, and during group reviews more than 50 students were using it at once.",
+          ],
+        },
+        {
+          h: "What I learned",
+          body: [
+            "Teaching strangers over a screen is different from helping a friend. Students came from seven countries with different levels of English, so I learned to slow down, check for understanding, and let students explain their own reasoning before I gave mine. Ending every session with a review of what they got wrong, rather than just what they got right, is what made the practice tests worth taking.",
+          ],
+        },
+      ],
+      gallery: [
+        { src: "images/sat-minimize.jpg", caption: "Test-taking basics from week 1" },
+        { src: "images/sat-semicolons.jpg", caption: "Periods and semicolons" },
+        { src: "images/sat-brainstorm.jpg", caption: "Final review: students’ own strategies for transitions" },
+      ],
+    },
+    {
+      id: "tufts",
+      tagline: "Volunteer · Tufts Medical Center",
+      title: "Tufts Medical Center Volunteer",
+      blurb: "40 hours helping families through their loved ones’ surgeries.",
+      summary: "Volunteered as a point of contact for families waiting on a loved one’s surgery at Tufts Medical Center in Boston.",
+      image: "",
+      facts: [
+        ["When", "Apr – Aug 2025"],
+        ["Where", "Tufts Medical Center, Boston"],
+        ["Hours", "40"],
+      ],
+      sections: [
+        {
+          h: "What I did",
+          body: [
+            "Waiting through a family member’s surgery is stressful, and a hospital is easy to get lost in. I was one of the people families could come to.",
+            { list: [
+              "Served as a __contact point for families__ whose loved ones were in surgery.",
+              "Guided families to the __Post-Anesthesia Care Units (PACUs)__, blood labs and around the hospital.",
+              "Relayed __patient progress__ between staff and families.",
+              "Kept the __procedure-status display__ in the waiting area up to date.",
+            ] },
+          ],
+        },
+        {
+          h: "What I learned",
+          body: [
+            "This was my first time inside a hospital as something other than a patient or visitor. It showed me how much coordination happens around every procedure, and how much a calm, clear update means to a family that’s waiting.",
           ],
         },
       ],
     },
     {
       id: "wen-lab",
-      tagline: "Incoming researcher · Multidisciplinary Design Program",
+      tagline: "Upcoming · Multidisciplinary Design Program",
       title: "Wen Lab ImmuneDecoding",
       blurb: "Faculty research position supporting virus-like nanoparticle vaccines and immune profiling.",
+      summary: "An incoming research position in Prof. Fei Wen’s lab at the University of Michigan, beginning January 2027.",
       image: "",
       facts: [
-        ["When", "Starting Jan 2027"],
+        ["Status", "Begins January 2027"],
         ["Where", "Prof. Fei Wen’s lab, University of Michigan"],
+        ["Program", "Multidisciplinary Design Program (MDP)"],
       ],
       sections: [
         {
           h: "Overview",
           body: [
-            "I was selected through the Multidisciplinary Design Program for a research position in Prof. Fei Wen’s lab. I’ll be supporting virus-like nanoparticle (VLP) vaccines and immune phenotyping using mass cytometry (CyTOF) data.",
+            "I was selected through the __Multidisciplinary Design Program__ for a research position in Prof. Fei Wen’s lab, starting in January 2027.",
+            "I’ll be supporting work on __virus-like nanoparticle (VLP) vaccines__ and __immune phenotyping__ using mass cytometry (CyTOF) data. VLPs mimic the outside of a virus without carrying its genetic material, so they can train the immune system safely. CyTOF measures dozens of markers on individual immune cells at once, which shows how the immune system responds.",
+            "This page will be updated once the work begins.",
           ],
         },
       ],

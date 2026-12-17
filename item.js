@@ -82,8 +82,9 @@
   // Cover image (empty box if missing, except on the story page)
   const hero = $("item-hero");
   if (item.image) {
-    const img = el("img"); img.src = item.image; img.alt = item.title;
+    const img = el("img"); img.src = item.image; img.alt = item.imageCaption || item.title;
     hero.appendChild(img);
+    if (item.imageCaption) hero.after(el("p", "hero-cap", item.imageCaption));
   } else if (group) {
     hero.classList.add("empty");
     hero.textContent = "Image";
@@ -207,7 +208,9 @@
     const fig = el("figure");
     if (g.video) {
       const v = el("video");
-      v.controls = true; v.muted = true; v.playsInline = true; v.preload = "metadata";
+      v.controls = true; v.muted = !g.audio; v.playsInline = true; v.preload = "metadata";
+      if (g.poster) v.poster = g.poster;
+      if (g.caption) v.setAttribute("aria-label", g.caption);
       dropIfMissing(v, fig);
       v.src = g.video;
       fig.appendChild(v);
@@ -275,7 +278,7 @@
     b.setAttribute("aria-label", "Enlarge video");
     b.addEventListener("click", () => {
       const big = el("video");
-      big.src = v.currentSrc || v.src; big.controls = true; big.muted = true; big.playsInline = true;
+      big.src = v.currentSrc || v.src; big.controls = true; big.muted = v.muted; big.playsInline = true;
       v.querySelectorAll("track").forEach((t) => big.appendChild(t.cloneNode()));
       big.currentTime = v.currentTime;
       v.pause();
