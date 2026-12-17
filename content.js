@@ -979,13 +979,13 @@ const CONTENT = {
       tagline: "Leadership · Head proofreader and publisher",
       title: "Mandarin Translation Book Initiative",
       blurb: "Translated 15 books for foreign elementary school students.",
-      summary: "Translated, narrated and published 15 children’s books in Mandarin, so kindergarteners who speak Mandarin at home could hear stories they understand.",
-      imageCaption: "Our Mandarin IV class with the finished books at Miller Elementary. Photo: Melissa Boylan, WA Ghostwriter.",
+      summary: "Translated and narrated 15 curriculum books in Mandarin, so incoming Mandarin-speaking students at a local elementary school could follow along with the same books as their classmates.",
       image: "images/mandarin-students.jpg",
+      imageCaption: "Our team with the finished books at Miller Elementary. Photo: Melissa Boylan, WA Ghostwriter.",
       facts: [
         ["When", "Jan – Apr 2025"],
         ["For", "Rita E. Miller Elementary School, Westford, MA"],
-        ["Team", "Westford Academy Mandarin IV class, about 15 students"],
+        ["Team", "About 10 Westford Academy students"],
         ["My role", "Head proofreader and publisher"],
       ],
       links: [
@@ -993,46 +993,64 @@ const CONTENT = {
       ],
       sections: [
         {
-          h: "The problem",
+          h: "Overview",
           body: [
-            "Miller Elementary has a large number of students who __speak only Mandarin at home__. Many start kindergarten not understanding what anyone around them is saying, which makes the first year of school hard and isolating.",
-            "Our Mandarin IV class at Westford Academy set out to give them __stories they could actually understand__, in their own language, using the same picture books their classmates read.",
+            "A local elementary school, Rita E. Miller School, had a lot of incoming __Mandarin-speaking students__. Because they didn’t understand English as well yet, they often __couldn’t follow along with the curriculum__ or read the same books as the other kids.",
+            "To fix this, a group of friends and I at Westford Academy teamed up with our language department to translate these essential books into Mandarin.",
           ],
         },
         {
-          h: "What we made",
+          h: "Workflow",
           body: [
+            "The team was about 10 students with very different levels of Mandarin, so after planning together we split into roles:",
             { list: [
-              "Miller lent us books from its own collection. We __translated each story into Mandarin__.",
-              "We __recorded ourselves reading it aloud__ while flipping the real pages on camera, so kids could follow the pictures with the words.",
-              "Each video got a __QR code printed on the book’s cover__. A teacher scans it and the narrated story plays on the classroom screen.",
-              "We delivered __15 books__ around the end of March 2025.",
+              "**Transcribers** copied each book’s text into a Google Doc.",
+              "**Translators** (about two-thirds of the team) translated the text into Mandarin, with readable __Pinyin__.",
+              "**Readers** narrated each book on camera while a teammate flipped the real pages.",
+              "**Quality and leads** rewatched and double-checked every video, organized the files, and kept in touch with the elementary school.",
             ] },
-            "Three of the finished read-alouds are at the bottom of this page, with sound.",
+            "The goal was for each video to feel __like the student was reading the book themselves__. Finished videos were uploaded to Google Drive and sent to the school.",
           ],
         },
         {
-          h: "My role",
+          h: "What I did",
           body: [
-            "As __head proofreader and publisher__, I was the last check before a book went out and the person who got it into kids’ hands.",
+            "I played a lot of roles and came up with some of the guidelines the team followed. As the team’s __publisher and proofreader__:",
             { list: [
-              "Ran __review meetings and feedback rounds__ with the student translators to fix translation issues and keep wording and tone consistent across all 15 books.",
-              "Set up the __digital publishing platform__ where the videos live.",
-              "Built the __QR-code system__ that links each physical book to its video, and organized it so teachers and families could find every book easily.",
+              "Translated __about 5 of the 15 books__ and double-checked the translations of every book.",
+              "Recorded 2 of the books, and rewatched every video to make sure it was good enough for the students.",
+              "Built the original __Google Drive system__, and worked with teammates on the __QR-code system__ printed on the physical books.",
+              "Made the __master Excel tracker__ listing every book, its stage in the process, and who was doing what. Before each work day I assigned everyone’s tasks so we could work efficiently when we got together.",
+              "Organized __weekly team meetings__ so everyone was up to date on the newest plans and systems.",
+            ] },
+          ],
+        },
+        {
+          h: "Problems and how we fixed them",
+          body: [
+            { list: [
+              "**Students shouldn’t have to navigate Google Drive.** A kindergartener can’t find a file in a Drive folder, so we put a __QR code on each physical book__ that opens its recording directly.",
+              "**Watching on a tablet would single kids out.** If the Mandarin speakers watched videos while everyone else read paper books, it would feel odd in a group. We linked the QR codes to __audio__, so they could listen while __holding the same physical book__ as their classmates.",
+              "**Using AI to translate.** Some of the team wanted AI translation. I felt that wasn’t right for books meant for young kids, and the team moved to reading, translating and narrating everything by hand to keep the books human.",
             ] },
           ],
         },
         {
           h: "The impact",
           body: [
-            "Our teacher, Ying Ma, watched two kindergarteners see the videos for the first time. “They [were] super excited, because they heard the audio and saw the video at the same time… you can see the smiles on their faces,” she told the school paper. __“They feel as if this community has a special way to welcome [Mandarin speakers].”__",
-            "It mattered on our side too. Four years of Mandarin classes turned into something that helped real kids, and the books stay at Miller for __incoming students in the years to come__.",
+            "Our teacher, Ying Ma, saw two kindergarteners watch the videos for the first time. “They [were] super excited, because they heard the audio and saw the video at the same time… you can see the smiles on their faces,” she told the school paper. __“They feel as if this community has a special way to welcome [Mandarin speakers].”__",
+            "One thing I’ll never forget is bringing the finished books to the elementary school and seeing the students’ faces the first time they heard them. The school is now continuing the effort in the language department, and the books will be used by incoming students for years.",
           ],
         },
         {
           h: "What I learned",
           body: [
-            "Translating for five-year-olds is harder than it sounds: the Mandarin has to be simple and natural, not word-for-word. Running reviews taught me how to give feedback to classmates, keep a group of translators consistent, and set a quality bar that every book had to meet before it shipped.",
+            { list: [
+              "**Bringing everyone’s ideas together.** Working with peers was harder than I expected because everyone had their own ideas. Fitting them all into one workflow was challenging but fun.",
+              "**Ask for criticism.** I learned to ask directly what people didn’t like about the workflow. When I did, several problems I couldn’t see came out and got fixed.",
+              "**Morale matters.** A teammate kept suggesting extra roles like page flipper and illustrator (for fun). I first said no, then realized it was lowering the team’s morale. I learned to say yes to ideas that do no harm, because a happier team stays productive longer.",
+              "**Leadership.** Leading meetings and coordinating so many peers taught me a lot about leading a team. I met many of the school’s coordinators and got to make a real difference for foreign students in our community.",
+            ] },
           ],
         },
       ],
@@ -1047,10 +1065,10 @@ const CONTENT = {
       tagline: "Volunteer tutoring · Schoolhouse.world",
       title: "SAT Tutor",
       blurb: "100% positive ratings across 18 sessions with students from 7 countries.",
-      summary: "Taught a four-week SAT Reading & Writing bootcamp on Schoolhouse.world, a free peer-tutoring platform, with my own lessons, tips and flashcards.",
+      summary: "Tutored SAT Reading & Writing on Schoolhouse.world, a free peer-tutoring platform, with slideshows tailored to my students’ weak points and my own vocabulary flashcards.",
       image: "images/sat-portfolio.jpg",
       facts: [
-        ["When", "Jul – Oct 2025"],
+        ["When", "Jul – Sep 2025"],
         ["Platform", "Schoolhouse.world (free peer tutoring)"],
         ["Reach", "18 sessions, 22 hours, 15 learners, 7 countries"],
         ["Ratings", "35 positive (100%)"],
@@ -1064,25 +1082,24 @@ const CONTENT = {
         {
           h: "Overview",
           body: [
-            "Schoolhouse.world is a free platform where students tutor students over Zoom. I led an __SAT Reading & Writing bootcamp__: four weeks, two 75-minute sessions a week, for small groups of students from around the world.",
+            "I tutored the __SAT Reading & Writing__ section through Schoolhouse, in a four-week bootcamp with two 75-minute sessions a week. I prepared for every session with __slideshows tailored to my students__ and adapted to their weaknesses. I also made a __140-word SAT vocabulary flashcard set__.",
             { table: {
               caption: "From my Schoolhouse certification portfolio",
               head: ["Tutoring hours", "Sessions hosted", "Countries reached", "Learners"],
               rows: [["22 (top 20%)", "18 (top 20%)", "7 (top 20%)", "15"]],
-              note: "__35 positive ratings__ and 16 “super helpful.” Most common feedback: good explanations (14), patient (13), interactive (11), friendly (11), fun (8).",
+              note: "__100% positive ratings__ (35) and 16 “super helpful.” Most common feedback: good explanations (14), patient (13), interactive (11), friendly (11), fun (8).",
             } },
           ],
         },
         {
-          h: "How a session ran",
+          h: "What I did",
           body: [
-            "Every session followed the same rhythm so students always knew what was coming:",
+            "Every session followed a similar pattern: __demonstrate a key SAT technique__, work through sample questions together, then take a timed practice test and review it.",
             { list: [
-              "**Warm-up question** in the chat while people joined, then a quick pulse check on how prep was going.",
-              "**Grammar warm-up** (3–4 minutes) on one rule: periods and semicolons, colons, FANBOYS commas, pronouns, plurals and possessives.",
-              "**Targeted group practice** (30 minutes) on one of the four SAT domains. I’d solve the first problem out loud (“__I do__”), then we’d solve the rest together (“__we do__”), with everyone taking turns sharing their reasoning.",
-              "**Timed practice test** (about 20 minutes), followed by a reflection and a group review of the questions people missed.",
-              "**Next steps:** at least 30 minutes of independent practice on Khan Academy before the next session.",
+              "**Tailored questions.** I picked sample questions based on the __weak points from each group’s previous practice test__.",
+              "**Adapted slides.** I reworked every deck with my own grammar warm-ups, strategies and problems, and wrote __speaker notes for every slide and problem__ so sessions ran smoothly.",
+              "**I do, we do.** I’d solve the first problem out loud, then the group solved the rest together, each person sharing their reasoning.",
+              "**Energy on purpose.** I made my teaching enthusiastic on purpose. I believe people listen better when the teacher is energetic and genuinely interested.",
             ] },
             { imgs: [
               { src: "images/sat-intro.jpg", caption: "My intro slide from day one" },
@@ -1091,9 +1108,8 @@ const CONTENT = {
           ],
         },
         {
-          h: "Teaching the tricks",
+          h: "Strategies I taught",
           body: [
-            "I adapted each deck with strategies that worked for me, written so they’re easy to remember under time pressure:",
             { list: [
               "**Information & Ideas:** annotate in your head, abbreviate what doesn’t matter, and skip unfamiliar words.",
               "**Craft & Structure:** annotate the passage in quick bullets and track positive or negative connotation.",
@@ -1112,15 +1128,15 @@ const CONTENT = {
           ],
         },
         {
-          h: "Flashcards",
+          h: "The flashcard set",
           body: [
-            "To build vocabulary between sessions, I made an __SAT Words set of 142 terms__ on Knowt, from “tenuous” to “multifarious.” It’s been __studied by 57 people__ and has a 5.0 rating, and during group reviews more than 50 students were using it at once.",
+            "Vocabulary was __the most common problem__ across my sessions. I’d felt it in my own SAT studying too: it almost seemed like you either knew a word or you didn’t. So I built a set of about 140 words that come up again and again, from words I knew, words others had heard of, and words I’d seen on practice tests. It’s been used by about 60 students.",
           ],
         },
         {
           h: "What I learned",
           body: [
-            "Teaching strangers over a screen is different from helping a friend. Students came from seven countries with different levels of English, so I learned to slow down, check for understanding, and let students explain their own reasoning before I gave mine. Ending every session with a review of what they got wrong, rather than just what they got right, is what made the practice tests worth taking.",
+            "I really wanted to help these students get through the SAT the way I did, so I tried to put real passion into every session. Teaching has always been fulfilling for me, and doing it for the SAT was a genuinely fun experience. I’m happy I could help fellow students, and I hope to keep teaching and tutoring in college.",
           ],
         },
       ],
@@ -1168,10 +1184,11 @@ const CONTENT = {
       tagline: "Upcoming · Multidisciplinary Design Program",
       title: "Wen Lab ImmuneDecoding",
       blurb: "Faculty research position supporting virus-like nanoparticle vaccines and immune profiling.",
-      summary: "An incoming research position in Prof. Fei Wen’s lab at the University of Michigan, beginning January 2027.",
+      summary: "An incoming research position in Prof. Fei Wen’s lab at the University of Michigan, beginning January 13, 2027.",
       image: "",
       facts: [
-        ["Status", "Begins January 2027"],
+        ["Status", "Begins January 13, 2027"],
+        ["Duration", "Winter 2027 and Fall 2027 semesters"],
         ["Where", "Prof. Fei Wen’s lab, University of Michigan"],
         ["Program", "Multidisciplinary Design Program (MDP)"],
       ],
@@ -1179,7 +1196,7 @@ const CONTENT = {
         {
           h: "Overview",
           body: [
-            "I was selected through the __Multidisciplinary Design Program__ for a research position in Prof. Fei Wen’s lab, starting in January 2027.",
+            "I was selected through the University of Michigan’s __Multidisciplinary Design Program__ for a research position in Prof. Fei Wen’s lab. It runs this coming semester, __starting January 13, 2027__, and through the fall semester of the 2027–28 school year.",
             "I’ll be supporting work on __virus-like nanoparticle (VLP) vaccines__ and __immune phenotyping__ using mass cytometry (CyTOF) data. VLPs mimic the outside of a virus without carrying its genetic material, so they can train the immune system safely. CyTOF measures dozens of markers on individual immune cells at once, which shows how the immune system responds.",
             "This page will be updated once the work begins.",
           ],
