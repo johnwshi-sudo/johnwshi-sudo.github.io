@@ -1198,7 +1198,7 @@ const CONTENT = {
       title: "Wen Lab ImmuneDecoding",
       blurb: "Faculty research position supporting virus-like nanoparticle vaccines and immune profiling.",
       summary: "An incoming research position in Prof. Fei Wen’s lab at the University of Michigan, beginning January 13, 2027.",
-      image: "",
+      image: "images/wen-lab.jpg",
       facts: [
         ["Status", "Begins January 13, 2027"],
         ["Duration", "Winter 2027 and Fall 2027 semesters"],
