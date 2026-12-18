@@ -1152,7 +1152,8 @@ const CONTENT = {
       title: "Hospital Volunteer",
       blurb: "40 hours helping families through their loved ones’ surgeries.",
       summary: "Helped out with hospital maintenance and patient services in the family surgery waiting room at Tufts Medical Center.",
-      image: "",
+      image: "images/tufts-medical-center.jpg",
+      imageCaption: "Tufts Medical Center, Boston. Photo: Tufts Medicine.",
       facts: [
         ["When", "Apr – Aug 2025"],
         ["Where", "Tufts Medical Center, Boston"],
