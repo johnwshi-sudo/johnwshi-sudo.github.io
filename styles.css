@@ -131,6 +131,7 @@ a.story-btn { display: inline-block; text-decoration: none; }
 }
 .hobby h3 { font-family: var(--serif); font-weight: 500; font-size: 24px; margin: 0; line-height: 1.2; }
 .hobby-main p { margin: 0; color: var(--muted); font-size: 16px; max-width: 620px; }
+.hobby-main p + p { margin-top: 12px; }
 .hobby-stat { text-align: right; }
 .hobby-stat strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 30px; line-height: 1.1; }
 .hobby-stat span { font-size: 13px; color: var(--muted); }
@@ -144,9 +145,9 @@ a.story-btn { display: inline-block; text-decoration: none; }
 }
 .hobby.featured summary::-webkit-details-marker { display: none; }
 .hobby.featured summary:focus-visible { outline: 2px solid var(--line); outline-offset: 4px; }
-.hobby.featured h3 { font-weight: 400; font-size: clamp(40px, 6vw, 64px); letter-spacing: -0.02em; line-height: 1; }
+.hobby.featured h3 { font-weight: 400; font-size: 30px; letter-spacing: -0.01em; line-height: 1.1; }
 .hobby.featured .teaser { margin: 12px 0 0; color: var(--muted); font-size: 17px; }
-.hobby.featured .hobby-stat strong { font-size: 40px; }
+.hobby.featured .hobby-stat strong { font-size: 30px; }
 .hobby-toggle { display: inline-block; margin-top: 14px; font-size: 14px; font-weight: 500; }
 .hobby-toggle::before { content: "Open ＋"; }
 .hobby.featured details[open] .hobby-toggle::before { content: "Close −"; }
@@ -434,4 +435,5 @@ body.no-scroll { overflow: hidden; }
 .item-media .yt { grid-column: 1 / -1; margin: 0; }
 .item-media .yt iframe { display: block; width: min(100%, 380px); aspect-ratio: 9 / 16; border: 0; border-radius: 6px; background: var(--tea); margin: 0 auto; }
 .item-media .yt figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; text-align: center; }
-.hero-cap { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+.item-hero.has-cap { margin-bottom: 0; }
+.hero-cap { font-size: 13px; color: var(--muted); margin: 8px 0 48px; }

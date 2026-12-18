@@ -84,7 +84,7 @@
   if (item.image) {
     const img = el("img"); img.src = item.image; img.alt = item.imageCaption || item.title;
     hero.appendChild(img);
-    if (item.imageCaption) hero.after(el("p", "hero-cap", item.imageCaption));
+    if (item.imageCaption) { hero.classList.add("has-cap"); hero.after(el("p", "hero-cap", item.imageCaption)); }
   } else if (group) {
     hero.classList.add("empty");
     hero.textContent = "Image";

@@ -1269,25 +1269,29 @@ const CONTENT = {
     {
       name: "Rock Climbing",
       stat: { value: "V5", label: "projecting, started at V3" },
-      body: ["I started rock climbing recently, and it’s something I love doing. It’s kind of a side sport for me, and I enjoy seeing myself get stronger and better with each session. My forearms grow too, so that’s a big plus. Another core component is that I move my body in a way nothing else can, and it almost has a strategy that physical sports don’t usually replicate at a slow pace, as rock climbing does. I started by doing a V3, and now I’m projecting a V5."],
+      body: ["I started rock climbing recently, and it’s something I love doing. It’s kind of a side sport for me, and I enjoy seeing myself get stronger and better with each session. My forearms grow too, so that’s a big plus.",
+        "Another core component is that I move my body in a way nothing else can, and it almost has a strategy that physical sports don’t usually replicate at a slow pace, as rock climbing does. I started by doing a V3, and now I’m projecting a V5."],
     },
     {
       name: "Basketball",
-      stat: { value: "Game 7", label: "vs. Eric, still to come" },
-      body: ["Basketball is the main sport I do besides weightlifting. I play it recreationally for the most part, and it’s very enjoyable. It’s something that calms me down, and I play it a lot with one of my close friends, Eric. He and I have a one-on-one series that’s currently up to the finale, “Game 7,” which will be held on a court in Boston after a signature on a fake contract we made in Google Docs. The loser must pay for the other’s meal at a steakhouse. Besides playing with Eric, basketball is genuinely super fun to me, and I really hope to continue playing recreationally with friends."],
+      body: ["Basketball is the main sport I do besides weightlifting. I play it recreationally for the most part, and it’s very enjoyable. It’s something that calms me down, and I play it a lot with one of my close friends, Eric.",
+        "He and I have a one-on-one series that’s currently up to the finale, “Game 7,” which will be held on a court in Boston after a signature on a fake contract we made in Google Docs. The loser must pay for the other’s meal at a steakhouse. Besides playing with Eric, basketball is genuinely super fun to me, and I really hope to continue playing recreationally with friends."],
     },
     {
       name: "Running",
-      body: ["Running is something I’ve gotten into very recently, since my roommate Ronan ran a sub-3-hour marathon. It’s honestly been one of my favorite things to do. Just running at a conversational pace with music in and admiring the beauty really makes me reflect and pause on my life. That soothing peace I get from it is why I’ll continue to do it in college and hopefully for as long as I can walk."],
+      body: ["Running is something I’ve gotten into very recently, since my roommate Ronan ran a sub-3-hour marathon. It’s honestly been one of my favorite things to do.",
+        "Just running at a conversational pace with music in and admiring the beauty really makes me reflect and pause on my life. That soothing peace I get from it is why I’ll continue to do it in college and hopefully for as long as I can walk."],
     },
     {
       name: "Piano",
       stat: { value: "5+ yrs", label: "played before" },
-      body: ["I previously played piano for over 5 years, which I almost felt forced to do just to keep up a hobby. I remember that the last piece I played fully was *Turkish March* by Mozart. Now, I want to play a lot of the songs I listen to, so my urge for piano has come back, but this time in the form of genuine passion rather than “forcing.” I hope to play songs that I love, and I now even find myself playing air piano in public sometimes."],
+      body: ["I previously played piano for over 5 years, which I almost felt forced to do just to keep up a hobby. I remember that the last piece I played fully was *Turkish March* by Mozart.",
+        "Now, I want to play a lot of the songs I listen to, so my urge for piano has come back, but this time in the form of genuine passion rather than “forcing.” I hope to play songs that I love, and I now even find myself playing air piano in public sometimes."],
     },
     {
       name: "Reading",
-      body: ["Reading is something that I always hated in the past. Whenever I got assigned a book, I’d read it as if I were forced to, and I felt that made it worse for me. Recently, I’ve been reading a lot of self-help books. Some include *Life Is What You Make It* by Peter Buffett (yes, Warren Buffett’s son) and *The Alchemist*. These books help me refresh my life and reassure me with wisdom. I hope to read *The Almanack of Naval Ravikant* or Kierkegaard’s books."],
+      body: ["Reading is something that I always hated in the past. Whenever I got assigned a book, I’d read it as if I were forced to, and I felt that made it worse for me.",
+        "Recently, I’ve been reading a lot of self-help books. Some include *Life Is What You Make It* by Peter Buffett (yes, Warren Buffett’s son) and *The Alchemist*. These books help me refresh my life and reassure me with wisdom. I hope to read *The Almanack of Naval Ravikant* or Kierkegaard’s books."],
     },
   ],
 };
