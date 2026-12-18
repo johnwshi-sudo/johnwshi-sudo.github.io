@@ -1218,16 +1218,76 @@ const CONTENT = {
     },
   ],
 
-  // Hobbies are a compact list on the home page (no detail pages).
-  // name:  hobby name
-  // stat:  { value, label } the small highlight on the right (optional)
-  // line:  one or two sentences (optional, leave "" to show just the name)
-  // link:  { label, url } optional small link (e.g. a Beli profile)
+  // Hobbies are listed on the home page; none has its own page.
+  // name:     hobby name
+  // featured: true makes the name large and the row click to open (a dropdown)
+  // teaser:   the short line under a featured name, before it opens
+  // stat:     { value, label } the small highlight on the right (optional)
+  // link:     { label, url } a button shown when the row opens
+  // body:     paragraphs ("text", *italic* allowed), plus
+  //           { videos: [{ src, poster, caption }], title } or
+  //           { photos: [{ src, caption }], title }
   hobbies: [
-    { name: "Weightlifting", stat: { value: "5 yrs", label: "of lifting" }, line: "Five years in, and the part I love most is coaching my peers." },
-    { name: "Rock climbing", stat: { value: "V4", label: "best climb" }, line: "Still relatively new to it, with a V4 as my best climb so far." },
-    { name: "Food: baking and Beli", stat: { value: "90+", label: "restaurants ranked" }, line: "I’ve ranked over 90 restaurants on Beli, and I’m in the top 5% of reviewers in Copenhagen. I also bake." },
-    { name: "Running", line: "" },
-    { name: "Piano", stat: { value: "2 yrs", label: "away, now back" }, line: "Back at it after two years, playing songs I actually enjoy." },
+    {
+      name: "Weightlifting",
+      featured: true,
+      teaser: "I’ve been weightlifting for over 5 years now.",
+      stat: { value: "335", label: "lb squat, Dec 2026" },
+      body: [
+        "I’ve been weightlifting for over 5 years now. I started in the fall of 2021 when I was in eighth grade. Besides the obvious health improvements, it’s been a gateway to finding myself physically, and it’s something I’ll always enjoy. Regardless of the time or mood, it’s been a safe haven for me. I love seeing myself get stronger, lose fat, achieve my dream physique, and maintain solid health. I started at 180 lbs, and now I am 150 lbs, benching 245 lbs and squatting 335 lbs as of December 2026. I owe a lot of my health, work ethic, and even friends to this sport, and I’ll *always* continue weightlifting.",
+        { title: "Squat and bench progress", videos: [
+          { src: "images/lift-squat-195x4.mp4", poster: "images/lift-squat-195x4-poster.jpg", caption: "My earliest squat: 195 lbs for 4 reps, 2023" },
+          { src: "images/lift-squat-325x2.mp4", poster: "images/lift-squat-325x2-poster.jpg", caption: "325 lbs for 2 reps, 2025" },
+          { src: "images/lift-squat-305x4.mp4", poster: "images/lift-squat-305x4-poster.jpg", caption: "My best squat: 305 lbs for 4 reps, 2026" },
+          { src: "images/lift-bench-245.mp4", poster: "images/lift-bench-245-poster.jpg", caption: "245 lbs bench PR, 2025" },
+        ] },
+        "Besides just lifting, I also love coaching my peers. Many of my high school friends always tell me that they want to start lifting, so I welcome them with open arms. One of my friends, Eric, has seen a lot of progress. I hoped to help him avoid the common mistakes with form, training, etc. He’s seen incredible growth on his journey: he started at 110 lbs and is now almost 140 lbs. He’s also gotten much stronger in a relatively short time.",
+        "I honestly could say that weightlifting was one of the best, if not the best, decisions of my life. It has changed the way I see health, helped me build discipline and mental fortitude, and introduced me to countless friends and a lifelong hobby. Thank you to Will, who first brought me into the gym.",
+      ],
+    },
+    {
+      name: "Food/Blogging",
+      featured: true,
+      teaser: "I’ve always loved food. A lot.",
+      stat: { value: "100+", label: "spots ranked on Beli" },
+      link: { label: "Add me on Beli! Username: SirShi", url: "https://beliapp.co/profile/SirShi" },
+      body: [
+        "I’ve always loved food. A lot. I grew up as a very overweight kid just because it always seemed like I couldn’t get enough. I obviously enjoy the flavors and tastes and trying new things; however, I find food to be a very communal, bonding experience. I definitely do attribute my love for food to both those things. Every time I eat out now, I take a picture of the food beforehand and rate it on Beli, a food blogging app. The app ranks my favorite restaurants, and I can even see my friends’ opinions as well. I have over 100 spots ranked, and I hope to continue making that number grow.",
+        "Besides eating food, I’ve also begun to make it myself. I definitely have a sweet tooth, so I was naturally drawn to baking goods. I’ve made a tiramisu for my Friendsgiving and some cakes here and there. Now that I’m at Michigan, I’ve joined the UMBaking club and Cook to Connect, two of the main food clubs on campus.",
+        "I also regularly look for top food spots whenever there’s a special occasion, so here are some of my favorites:",
+        { title: "Favorites", photos: [
+          { src: "images/food-il-ponte-duck.jpg", caption: "Honey lavender roasted duck, Il Ponte" },
+          { src: "images/food-sarma-muhammara.jpg", caption: "Avocado muhammara, Sarma" },
+          { src: "images/food-issei.jpg", caption: "Issei, Copenhagen" },
+          { src: "images/food-scoop-n-scootery.jpg", caption: "Scoop N Scootery" },
+          { src: "images/food-levain-cookie.jpg", caption: "Cookie, Levain" },
+          { src: "images/food-copenhagen.jpg", caption: "Domoda (peanut stew), Copenhagen" },
+        ] },
+        "Food used to be something I feared because I was overweight, but now it’s something I always look forward to. From a good bite with my friends to a healthy, focused meal, I just enjoy eating. Maybe it’s the flavors that never get old. Happily, I always find myself looking through my food-filled camera roll and smiling. Hopefully it’ll stay that way.",
+      ],
+    },
+    {
+      name: "Rock Climbing",
+      stat: { value: "V5", label: "projecting, started at V3" },
+      body: ["I started rock climbing recently, and it’s something I love doing. It’s kind of a side sport for me, and I enjoy seeing myself get stronger and better with each session. My forearms grow too, so that’s a big plus. Another core component is that I move my body in a way nothing else can, and it almost has a strategy that physical sports don’t usually replicate at a slow pace, as rock climbing does. I started by doing a V3, and now I’m projecting a V5."],
+    },
+    {
+      name: "Basketball",
+      stat: { value: "Game 7", label: "vs. Eric, still to come" },
+      body: ["Basketball is the main sport I do besides weightlifting. I play it recreationally for the most part, and it’s very enjoyable. It’s something that calms me down, and I play it a lot with one of my close friends, Eric. He and I have a one-on-one series that’s currently up to the finale, “Game 7,” which will be held on a court in Boston after a signature on a fake contract we made in Google Docs. The loser must pay for the other’s meal at a steakhouse. Besides playing with Eric, basketball is genuinely super fun to me, and I really hope to continue playing recreationally with friends."],
+    },
+    {
+      name: "Running",
+      body: ["Running is something I’ve gotten into very recently, since my roommate Ronan ran a sub-3-hour marathon. It’s honestly been one of my favorite things to do. Just running at a conversational pace with music in and admiring the beauty really makes me reflect and pause on my life. That soothing peace I get from it is why I’ll continue to do it in college and hopefully for as long as I can walk."],
+    },
+    {
+      name: "Piano",
+      stat: { value: "5+ yrs", label: "played before" },
+      body: ["I previously played piano for over 5 years, which I almost felt forced to do just to keep up a hobby. I remember that the last piece I played fully was *Turkish March* by Mozart. Now, I want to play a lot of the songs I listen to, so my urge for piano has come back, but this time in the form of genuine passion rather than “forcing.” I hope to play songs that I love, and I now even find myself playing air piano in public sometimes."],
+    },
+    {
+      name: "Reading",
+      body: ["Reading is something that I always hated in the past. Whenever I got assigned a book, I’d read it as if I were forced to, and I felt that made it worse for me. Recently, I’ve been reading a lot of self-help books. Some include *Life Is What You Make It* by Peter Buffett (yes, Warren Buffett’s son) and *The Alchemist*. These books help me refresh my life and reassure me with wisdom. I hope to read *The Almanack of Naval Ravikant* or Kierkegaard’s books."],
+    },
   ],
 };

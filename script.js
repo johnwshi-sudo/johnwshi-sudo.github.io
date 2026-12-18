@@ -30,38 +30,115 @@ document.querySelectorAll("[data-list]").forEach((grid) => {
   });
 });
 
-// ---------- Hobbies: a compact list, no detail pages ----------
+// ---------- Hobbies: listed on the home page, no detail pages ----------
+// Featured hobbies open in place (a dropdown) instead of going to a new page.
 const hobbyList = document.getElementById("hobby-list");
 if (hobbyList) {
+  const mk = (tag, cls, text) => {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  };
+  // Plain text with *italic*, built as DOM nodes
+  const para = (text) => {
+    const p = mk("p");
+    text.split(/\*(.+?)\*/).forEach((part, i) => {
+      p.appendChild(i % 2 ? mk("em", "", part) : document.createTextNode(part));
+    });
+    return p;
+  };
+  const statBox = (stat) => {
+    const st = mk("div", "hobby-stat");
+    st.append(mk("strong", "", stat.value), mk("span", "", stat.label));
+    return st;
+  };
+  const block = (b) => {
+    if (typeof b === "string") return para(b);
+    const wrap = mk("div", "hobby-media");
+    if (b.title) wrap.appendChild(mk("h4", "", b.title));
+    const grid = mk("div", b.videos ? "hobby-grid videos" : "hobby-grid photos");
+    (b.videos || []).forEach((v) => {
+      const fig = mk("figure");
+      const vid = mk("video");
+      vid.controls = true; vid.muted = true; vid.playsInline = true; vid.preload = "none";
+      if (v.poster) vid.poster = v.poster;
+      vid.src = v.src;
+      vid.setAttribute("aria-label", v.caption || "");
+      fig.append(vid, mk("figcaption", "", v.caption));
+      grid.appendChild(fig);
+    });
+    (b.photos || []).forEach((ph) => {
+      const fig = mk("figure");
+      const img = mk("img");
+      img.src = ph.src; img.alt = ph.caption || ""; img.loading = "lazy";
+      img.tabIndex = 0;
+      fig.append(img, mk("figcaption", "", ph.caption));
+      grid.appendChild(fig);
+    });
+    wrap.appendChild(grid);
+    return wrap;
+  };
+
   (CONTENT.hobbies || []).forEach((h) => {
-    const li = document.createElement("li");
-    li.className = "hobby reveal";
-    const main = document.createElement("div");
-    main.className = "hobby-main";
-    const name = document.createElement("h3");
-    name.textContent = h.name;
-    main.appendChild(name);
-    if (h.line) {
-      const p = document.createElement("p");
-      p.textContent = h.line;
-      main.appendChild(p);
-    }
-    if (h.link) {
-      const a = document.createElement("a");
-      a.href = h.link.url; a.target = "_blank"; a.rel = "noopener";
-      a.textContent = h.link.label + " ↗";
-      main.appendChild(a);
-    }
-    li.appendChild(main);
-    if (h.stat) {
-      const st = document.createElement("div");
-      st.className = "hobby-stat";
-      const v = document.createElement("strong"); v.textContent = h.stat.value;
-      const l = document.createElement("span"); l.textContent = h.stat.label;
-      st.append(v, l);
-      li.appendChild(st);
+    const li = mk("li", h.featured ? "hobby featured reveal" : "hobby reveal");
+    if (h.featured) {
+      const det = mk("details");
+      const sum = mk("summary");
+      const head = mk("div", "hobby-head");
+      head.appendChild(mk("h3", "", h.name));
+      if (h.teaser) head.appendChild(mk("p", "teaser", h.teaser));
+      head.appendChild(mk("span", "hobby-toggle", ""));
+      sum.appendChild(head);
+      if (h.stat) sum.appendChild(statBox(h.stat));
+      det.appendChild(sum);
+      const body = mk("div", "hobby-body");
+      if (h.link) {
+        const a = mk("a", "hobby-link", h.link.label + " ↗");
+        a.href = h.link.url; a.target = "_blank"; a.rel = "noopener";
+        body.appendChild(a);
+      }
+      (h.body || []).forEach((b) => body.appendChild(block(b)));
+      det.appendChild(body);
+      det.addEventListener("toggle", () => {
+        if (!det.open) det.querySelectorAll("video").forEach((v) => v.pause());
+        if (typeof buildThread === "function") buildThread();
+      });
+      li.appendChild(det);
+    } else {
+      li.appendChild(mk("h3", "", h.name));
+      const main = mk("div", "hobby-main");
+      (h.body || []).forEach((b) => main.appendChild(block(b)));
+      li.appendChild(main);
+      if (h.stat) li.appendChild(statBox(h.stat));
     }
     hobbyList.appendChild(li);
+  });
+
+  // Click a food photo to see it large
+  const box = mk("div", "lightbox");
+  box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true");
+  box.setAttribute("aria-label", "Enlarged photo");
+  const shut = mk("button", "lightbox-close", "×");
+  shut.setAttribute("aria-label", "Close");
+  const stage = mk("div", "lightbox-stage");
+  const cap = mk("p", "lightbox-cap");
+  box.append(shut, stage, cap);
+  document.body.appendChild(box);
+  const close = () => { box.classList.remove("open"); document.body.classList.remove("no-scroll"); stage.textContent = ""; };
+  box.addEventListener("click", (e) => { if (e.target === box || e.target === stage) close(); });
+  shut.addEventListener("click", close);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && box.classList.contains("open")) close(); });
+  hobbyList.querySelectorAll(".photos img").forEach((img) => {
+    img.classList.add("zoomable");
+    const go = () => {
+      const big = mk("img"); big.src = img.src; big.alt = img.alt;
+      stage.textContent = ""; stage.appendChild(big);
+      cap.textContent = img.alt;
+      box.classList.add("open"); document.body.classList.add("no-scroll"); shut.focus();
+    };
+    img.addEventListener("click", go);
+    img.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
   });
 }
 
