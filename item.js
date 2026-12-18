@@ -130,7 +130,7 @@
         sec.appendChild(fig);
       } else if (b.img || b.imgs) {
         // { img, caption } or { imgs: [{ src, caption }, ...], caption }
-        const fig = el("figure", b.imgs ? "inline-fig pair" : "inline-fig");
+        const fig = el("figure", (b.imgs ? "inline-fig pair" : "inline-fig") + (b.whole ? " whole" : ""));
         (b.imgs || [{ src: b.img, alt: b.caption }]).forEach((g) => {
           const box = el("div", "fig-img");
           const img = el("img"); img.src = g.src; img.alt = g.alt || g.caption || b.caption || ""; img.loading = "lazy";
@@ -217,6 +217,7 @@
       fig.appendChild(v);
     } else {
       const img = el("img"); img.src = g.src; img.alt = g.caption || ""; img.loading = "lazy";
+      if (g.whole) img.className = "whole";   // show the whole picture, no crop
       fig.appendChild(img);
     }
     if (g.caption) fig.appendChild(el("figcaption", "", g.caption));
