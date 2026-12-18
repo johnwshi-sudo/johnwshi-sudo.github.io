@@ -84,7 +84,7 @@
   if (item.image) {
     const img = el("img"); img.src = item.image; img.alt = item.imageCaption || item.title;
     hero.appendChild(img);
-    if (item.imageCaption) hero.after(el("p", "hero-cap", item.imageCaption));
+    if (item.imageCaption) { hero.classList.add("has-cap"); hero.after(el("p", "hero-cap", item.imageCaption)); }
   } else if (group) {
     hero.classList.add("empty");
     hero.textContent = "Image";
@@ -105,9 +105,10 @@
         b.list.forEach((li) => ul.appendChild(rich("li", li)));
         sec.appendChild(ul);
       } else if (b.table) {
-        // { table: { caption, head: [...], rows: [[...], ...], note } }
+        // { table: { caption, head: [...], rows: [[...], ...], note, wrap } }
+        // wrap: true for tables of sentences (text wraps, left-aligned)
         const t = b.table;
-        const fig = el("figure", "data-table");
+        const fig = el("figure", t.wrap ? "data-table wrap" : "data-table");
         const scroll = el("div", "table-scroll");
         const table = el("table");
         if (t.head) {
@@ -129,7 +130,7 @@
         sec.appendChild(fig);
       } else if (b.img || b.imgs) {
         // { img, caption } or { imgs: [{ src, caption }, ...], caption }
-        const fig = el("figure", b.imgs ? "inline-fig pair" : "inline-fig");
+        const fig = el("figure", (b.imgs ? "inline-fig pair" : "inline-fig") + (b.whole ? " whole" : ""));
         (b.imgs || [{ src: b.img, alt: b.caption }]).forEach((g) => {
           const box = el("div", "fig-img");
           const img = el("img"); img.src = g.src; img.alt = g.alt || g.caption || b.caption || ""; img.loading = "lazy";
@@ -216,6 +217,7 @@
       fig.appendChild(v);
     } else {
       const img = el("img"); img.src = g.src; img.alt = g.caption || ""; img.loading = "lazy";
+      if (g.whole) img.className = "whole";   // show the whole picture, no crop
       fig.appendChild(img);
     }
     if (g.caption) fig.appendChild(el("figcaption", "", g.caption));

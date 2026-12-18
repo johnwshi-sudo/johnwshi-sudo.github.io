@@ -22,7 +22,7 @@ document.querySelectorAll("[data-list]").forEach((grid) => {
         <p class="blurb"></p>
         <span class="more">Read more <span aria-hidden="true">→</span></span>
       </div>`;
-    setImage(card.querySelector(".card-image"), item.image);
+    setImage(card.querySelector(".card-image"), item.cardImage || item.image);
     card.querySelector(".tagline").textContent = item.tagline || "";
     card.querySelector("h3").textContent = item.title;
     card.querySelector(".blurb").textContent = item.blurb;
@@ -177,12 +177,42 @@ function buildThread() {
   let x = right, y = 90;
   let d = `M ${x} ${y}`;
   let toRight = false;
-  while (y < h - 200) {
-    const ny = Math.min(y + step, h - 120);
-    const nx = toRight ? right : left;
-    d += ` C ${x} ${y + (ny - y) * 0.55}, ${nx} ${ny - (ny - y) * 0.55}, ${nx} ${ny}`;
-    x = nx; y = ny; toRight = !toRight;
+  // Swing back and forth in evenly spaced arcs until reaching `end`
+  const swingTo = (end) => {
+    const n = Math.max(1, Math.round((end - y) / step));
+    const seg = (end - y) / n;
+    for (let i = 0; i < n; i++) {
+      const ny = y + seg;
+      const nx = toRight ? right : left;
+      d += ` C ${x} ${y + (ny - y) * 0.55}, ${nx} ${ny - (ny - y) * 0.55}, ${nx} ${ny}`;
+      x = nx; y = ny; toRight = !toRight;
+    }
+  };
+
+  // Hobbies: instead of crossing the text, the line draws the rule under
+  // the "Hobbies" heading, then runs quietly down the side margin.
+  const hob = !itemPage && document.getElementById("hobbies");
+  if (hob) {
+    // Page positions from offsetTop, which ignores the fade-in slide
+    const pageTop = (el) => { let t = 0; for (; el; el = el.offsetParent) t += el.offsetTop; return t; };
+    const headEl = hob.querySelector(".section-head");
+    const listEl = document.getElementById("hobby-list");
+    const box = headEl.getBoundingClientRect();
+    const hy = pageTop(headEl) + headEl.offsetHeight - 0.5;   // the heading's underline
+    const L = box.left, R = box.right;
+    const endY = pageTop(listEl) + listEl.offsetHeight - 40;
+    swingTo(hy - 320);
+    const fromLeft = x < w / 2;
+    const a = fromLeft ? L : R, b = fromLeft ? R : L;
+    const gx = fromLeft ? R + (w - R) / 2 : L / 2;  // middle of the side margin
+    const dir = fromLeft ? 1 : -1;
+    d += ` C ${x} ${y + (hy - y) * 0.7}, ${a - dir * 90} ${hy}, ${a} ${hy}`;
+    d += ` L ${b} ${hy}`;
+    d += ` C ${b + (gx - b) * 0.9} ${hy}, ${gx} ${hy + 30}, ${gx} ${hy + 110}`;
+    d += ` L ${gx} ${endY}`;
+    x = gx; y = endY; toRight = !fromLeft;
   }
+  swingTo(h - 120);
   path.setAttribute("d", d);
 
   total = path.getTotalLength();

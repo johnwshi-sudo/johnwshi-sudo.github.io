@@ -10,11 +10,12 @@
 // blurb:    the short line shown on the card
 // summary:  optional longer intro on the detail page (falls back to blurb)
 // image:    cover photo, e.g. "images/lab.jpg" ("" shows an empty box)
+// cardImage: optional different picture for the home-page card (4:3)
 // facts:    small label/value pairs at the top of the detail page (dates go here)
 // links:    buttons on the detail page
 // sections: the write-up. Each has a heading `h` and a `body` list where
 //           "a string" is a paragraph and { list: [...] } is a bullet list
-// gallery:  extra photos at the bottom ({ src, caption })
+// gallery:  extra photos at the bottom ({ src, caption }; whole: true shows it uncropped)
 // video:    optional video file
 // models:   optional 3D files (.stl) shown in a viewer
 // ------------------------------------------------------------
@@ -46,13 +47,13 @@ const CONTENT = {
     {
       id: "invest-detroit",
       tagline: "U-M Business+Tech AI Sprint · Client project",
-      title: "Underwriting Assistant for Invest Detroit™",
-      blurb: "Software that analyzes client financials for Invest Detroit™.",
+      title: "Underwriting Assistant for Invest Detroit",
+      blurb: "Software that analyzes client financials for Invest Detroit, a Michigan lender.",
       summary: "Software that takes in a borrower’s financial documents and drafts an Investment Summary in minutes instead of about 17 days, passing 99.97% of its checks.",
       image: "images/invest-detroit-summary.jpg",
       facts: [
         ["When", "Oct – Nov 2026"],
-        ["Client", "Invest Detroit, Credit Department"],
+        ["Client", "Invest Detroit (a Michigan community development lender), Credit Department"],
         ["Team", "Student team (PM, business analyst, ML engineer, backend developer)"],
         ["Built with", "Python, FastAPI, Claude, python-docx"],
       ],
@@ -255,6 +256,7 @@ const CONTENT = {
             "Phase 2 had one goal: __get reliable, consistent release data__ by fixing the biggest Phase 1 errors, then use it to size a real serving. We kept the same 2% alginate formula so the two phases could be compared.",
             { table: {
               caption: "What changed between phases",
+              wrap: true,
               head: ["Problem in Phase 1", "Change in Phase 2"],
               rows: [
                 ["Beads started curing at different times while dripping", "A syringe pump drips the beads, and we __pull beads out of the stream every 30 seconds__"],
@@ -351,6 +353,7 @@ const CONTENT = {
             "The global water enhancement market is about __$4.25 billion in 2026__ and projected to reach $6.65 billion by 2031. We targeted three groups: __people who skip plain water__, __active students and athletes__ who want to adjust flavor and electrolytes, and __supplement users__ who want fewer pills.",
             { table: {
               caption: "Competitors",
+              wrap: true,
               head: ["Product", "Price per serving", "What the buyer gets"],
               rowHead: true,
               rows: [
@@ -416,7 +419,7 @@ const CONTENT = {
 
     {
       id: "minesweeper",
-      tagline: "2nd Place, VergeSci Science Fair Winner",
+      tagline: "2nd place, VergeSci Science Fair",
       title: "Mini Minesweeper on Arduino",
       blurb: "240×240 pixel playable Arduino Minesweeper.",
       summary: "A fully playable Minesweeper built from scratch in C++ for an Arduino Uno, with a joystick, a button and a 240×240 display.",
@@ -466,7 +469,7 @@ const CONTENT = {
               "Moving the cursor one tile per tilt was slow on an 18×18 board. I added key repeat: after holding a direction for 500 ms, the cursor keeps moving every 150 ms.",
               "My methods mixed 1-based and 0-based indices, which caused a huge number of errors. I rewrote everything to be 0-based.",
               "The recursive flood fill sometimes tried to draw tiles outside the board. I added a strict tileInBounds() check before any tile is touched.",
-              "Two boards up to 20×20 had to fit in the Uno’s small SRAM, and memory use affected both upload and game speed. I stored the boards as one-byte integers and had to think about memory in every function.",
+              "Two boards up to 18×18 had to fit in the Uno’s small SRAM, and memory use affected both upload and game speed. I stored the boards as one-byte integers and had to think about memory in every function.",
               "Redrawing the timer on every loop wasted time, so the timer only redraws every 0.2 seconds using millis() and a lastStatusUpdate variable.",
               "The code was split across files, and the game flow ran into file scope problems. I learned how to share variables and call methods across files.",
             ] },
@@ -628,7 +631,7 @@ const CONTENT = {
         {
           h: "Leading the team",
           body: [
-            "We built Asterion in about 16 hours. Before we could split the work, I had to get everyone set up: I showed teammates how to connect their folders to VS Code and VS Code to coding agents, how to write __clear prompts and have the AI check and iterate on its own work__, and the full GitHub workflow, from navigation and security to merging one project with multiple collaborators.",
+            "We built Asterion within 24 hours. Before we could split the work, I had to get everyone set up: I showed teammates how to connect their folders to VS Code and VS Code to coding agents, how to write __clear prompts and have the AI check and iterate on its own work__, and the full GitHub workflow, from navigation and security to merging one project with multiple collaborators.",
             "Then I split the work into the interface, a live network-activity display, and debugging, so each teammate had a concrete responsibility and we could merge everything on GitHub in time.",
           ],
         },
@@ -694,9 +697,9 @@ const CONTENT = {
         {
           h: "Where it stands",
           body: [
-            "The optics work. The photo below is the spectrum from an early paper-tube prototype in sunlight. I don’t have a photo of the spectrum inside the final printed housing, because holding the light source, housing and prism in alignment while taking the picture is a two-person job, and I built this alone. What’s missing is the detector and calibration needed to turn that spectrum into real absorbance numbers, so __I don’t have measurements or conclusions to report yet__. I’ve put the project on hold while I focus on lab research, and I’m keeping it here because of what building it taught me.",
+            "The optics work. The photo below shows what the rainbow looks like when a prism splits white light. I don’t have a photo of the spectrum inside the final printed housing, because holding the light source, housing and prism in alignment while taking the picture is a two-person job, and I built this alone. What’s missing is the detector and calibration needed to turn that spectrum into real absorbance numbers, so __I don’t have measurements or conclusions to report yet__. I’ve put the project on hold while I focus on lab research, and I’m keeping it here because of what building it taught me.",
             { imgs: [
-              { src: "images/spectro-rainbow.jpg", caption: "A full rainbow split out by the prism from the paper-tube prototype" },
+              { src: "images/spectro-rainbow.jpg", caption: "What the rainbow looks like when a prism splits white light" },
               { src: "images/spectro-cad.jpg", caption: "Designing the light housing in CAD" },
             ] },
           ],
@@ -946,7 +949,7 @@ const CONTENT = {
             { h3: "7. Getting data out" },
             "**Problem:** researchers need results in a usable form, under the lab’s patient-data privacy rules.",
             "**Fix:** the export tools __summarize every measurement into one Excel sheet__ and organize the MRI files into __folder branches__ by knee ID, visit and bone (femur, tibia, patella).",
-            { imgs: [
+            { whole: true, imgs: [
               { src: "images/bu-lab-folder-layout.jpg", caption: "The folder layout the tool expects: knee ID, then visit, then image slices" },
               { src: "images/bu-lab-tools.jpg", caption: "Toolbar for summarizing and organizing file data" },
             ] },
@@ -1101,7 +1104,7 @@ const CONTENT = {
               "**I do, we do.** I’d solve the first problem out loud, then the group solved the rest together, each person sharing their reasoning.",
               "**Energy on purpose.** I made my teaching enthusiastic on purpose. I believe people listen better when the teacher is energetic and genuinely interested.",
             ] },
-            { imgs: [
+            { whole: true, imgs: [
               { src: "images/sat-intro.jpg", caption: "My intro slide from day one" },
               { src: "images/sat-overview.jpg", caption: "The four-week plan" },
             ] },
@@ -1117,11 +1120,11 @@ const CONTENT = {
               "**Standard English Conventions:** trust natural reading sense, spot independent vs dependent clauses, and watch for the “they” trick.",
               "**Test-wide:** answer every question (there’s no guessing penalty), eliminate wrong choices, and be __strict and specific__.",
             ] },
-            { imgs: [
+            { whole: true, imgs: [
               { src: "images/sat-fanboys.jpg", caption: "Grammar warm-up: FANBOYS and commas" },
               { src: "images/sat-pronouns.jpg", caption: "Grammar warm-up: pronouns" },
             ] },
-            { imgs: [
+            { whole: true, imgs: [
               { src: "images/sat-adaptive.jpg", caption: "How the digital SAT adapts after module 1" },
               { src: "images/sat-pacing.jpg", caption: "Pacing tips for Bluebook" },
             ] },
@@ -1141,9 +1144,9 @@ const CONTENT = {
         },
       ],
       gallery: [
-        { src: "images/sat-minimize.jpg", caption: "Test-taking basics from week 1" },
-        { src: "images/sat-semicolons.jpg", caption: "Periods and semicolons" },
-        { src: "images/sat-brainstorm.jpg", caption: "Final review: students’ own strategies for transitions" },
+        { whole: true, src: "images/sat-minimize.jpg", caption: "Test-taking basics from week 1" },
+        { whole: true, src: "images/sat-semicolons.jpg", caption: "Periods and semicolons" },
+        { whole: true, src: "images/sat-brainstorm.jpg", caption: "Final review: students’ own strategies for transitions" },
       ],
     },
     {
@@ -1199,6 +1202,7 @@ const CONTENT = {
       blurb: "Faculty research position supporting virus-like nanoparticle vaccines and immune profiling.",
       summary: "An incoming research position in Prof. Fei Wen’s lab at the University of Michigan, beginning January 13, 2027.",
       image: "images/wen-lab.jpg",
+      cardImage: "images/wen-lab-card.jpg",
       facts: [
         ["Status", "Begins January 13, 2027"],
         ["Duration", "Winter 2027 and Fall 2027 semesters"],
@@ -1269,25 +1273,29 @@ const CONTENT = {
     {
       name: "Rock Climbing",
       stat: { value: "V5", label: "projecting, started at V3" },
-      body: ["I started rock climbing recently, and it’s something I love doing. It’s kind of a side sport for me, and I enjoy seeing myself get stronger and better with each session. My forearms grow too, so that’s a big plus. Another core component is that I move my body in a way nothing else can, and it almost has a strategy that physical sports don’t usually replicate at a slow pace, as rock climbing does. I started by doing a V3, and now I’m projecting a V5."],
+      body: ["I started rock climbing recently, and it’s something I love doing. It’s kind of a side sport for me, and I enjoy seeing myself get stronger and better with each session. My forearms grow too, so that’s a big plus.",
+        "Another core component is that I move my body in a way nothing else can, and it almost has a strategy that physical sports don’t usually replicate at a slow pace, as rock climbing does. I started by doing a V3, and now I’m projecting a V5."],
     },
     {
       name: "Basketball",
-      stat: { value: "Game 7", label: "vs. Eric, still to come" },
-      body: ["Basketball is the main sport I do besides weightlifting. I play it recreationally for the most part, and it’s very enjoyable. It’s something that calms me down, and I play it a lot with one of my close friends, Eric. He and I have a one-on-one series that’s currently up to the finale, “Game 7,” which will be held on a court in Boston after a signature on a fake contract we made in Google Docs. The loser must pay for the other’s meal at a steakhouse. Besides playing with Eric, basketball is genuinely super fun to me, and I really hope to continue playing recreationally with friends."],
+      body: ["Basketball is the main sport I do besides weightlifting. I play it recreationally for the most part, and it’s very enjoyable. It’s something that calms me down, and I play it a lot with one of my close friends, Eric.",
+        "He and I have a one-on-one series that’s currently up to the finale, “Game 7,” which will be held on a court in Boston after a signature on a fake contract we made in Google Docs. The loser must pay for the other’s meal at a steakhouse. Besides playing with Eric, basketball is genuinely super fun to me, and I really hope to continue playing recreationally with friends."],
     },
     {
       name: "Running",
-      body: ["Running is something I’ve gotten into very recently, since my roommate Ronan ran a sub-3-hour marathon. It’s honestly been one of my favorite things to do. Just running at a conversational pace with music in and admiring the beauty really makes me reflect and pause on my life. That soothing peace I get from it is why I’ll continue to do it in college and hopefully for as long as I can walk."],
+      body: ["Running is something I’ve gotten into very recently, since my roommate Ronan ran a sub-3-hour marathon. It’s honestly been one of my favorite things to do.",
+        "Just running at a conversational pace with music in and admiring the beauty really makes me reflect and pause on my life. That soothing peace I get from it is why I’ll continue to do it in college and hopefully for as long as I can walk."],
     },
     {
       name: "Piano",
       stat: { value: "5+ yrs", label: "played before" },
-      body: ["I previously played piano for over 5 years, which I almost felt forced to do just to keep up a hobby. I remember that the last piece I played fully was *Turkish March* by Mozart. Now, I want to play a lot of the songs I listen to, so my urge for piano has come back, but this time in the form of genuine passion rather than “forcing.” I hope to play songs that I love, and I now even find myself playing air piano in public sometimes."],
+      body: ["I previously played piano for over 5 years, which I almost felt forced to do just to keep up a hobby. I remember that the last piece I played fully was *Turkish March* by Mozart.",
+        "Now, I want to play a lot of the songs I listen to, so my urge for piano has come back, but this time in the form of genuine passion rather than “forcing.” I hope to play songs that I love, and I now even find myself playing air piano in public sometimes."],
     },
     {
       name: "Reading",
-      body: ["Reading is something that I always hated in the past. Whenever I got assigned a book, I’d read it as if I were forced to, and I felt that made it worse for me. Recently, I’ve been reading a lot of self-help books. Some include *Life Is What You Make It* by Peter Buffett (yes, Warren Buffett’s son) and *The Alchemist*. These books help me refresh my life and reassure me with wisdom. I hope to read *The Almanack of Naval Ravikant* or Kierkegaard’s books."],
+      body: ["Reading is something that I always hated in the past. Whenever I got assigned a book, I’d read it as if I were forced to, and I felt that made it worse for me.",
+        "Recently, I’ve been reading a lot of self-help books. Some include *Life Is What You Make It* by Peter Buffett (yes, Warren Buffett’s son) and *The Alchemist*. These books help me refresh my life and reassure me with wisdom. I hope to read *The Almanack of Naval Ravikant* or Kierkegaard’s books."],
     },
   ],
 };
