@@ -1149,32 +1149,44 @@ const CONTENT = {
     {
       id: "tufts",
       tagline: "Volunteer · Tufts Medical Center",
-      title: "Tufts Medical Center Volunteer",
+      title: "Hospital Volunteer",
       blurb: "40 hours helping families through their loved ones’ surgeries.",
-      summary: "Volunteered as a point of contact for families waiting on a loved one’s surgery at Tufts Medical Center in Boston.",
+      summary: "Helped out with hospital maintenance and patient services in the family surgery waiting room at Tufts Medical Center.",
       image: "",
       facts: [
         ["When", "Apr – Aug 2025"],
         ["Where", "Tufts Medical Center, Boston"],
         ["Hours", "40"],
+        ["Post", "Family surgery waiting room, question desk"],
       ],
       sections: [
         {
+          h: "Why I volunteered",
+          body: [
+            "This was mainly an __exploratory choice__. I was debating between engineering and a medical field, so I decided to volunteer at a local hospital to see what medicine looks like from a deeper point of view.",
+          ],
+        },
+        {
           h: "What I did",
           body: [
-            "Waiting through a family member’s surgery is stressful, and a hospital is easy to get lost in. I was one of the people families could come to.",
+            "Most of my time was spent at the __question desk in the surgery waiting room__, where I handled maintenance around the hospital, greeted patients, and answered questions and cared for the families waiting there.",
             { list: [
-              "Served as a __contact point for families__ whose loved ones were in surgery.",
-              "Guided families to the __Post-Anesthesia Care Units (PACUs)__, blood labs and around the hospital.",
-              "Relayed __patient progress__ between staff and families.",
-              "Kept the __procedure-status display__ in the waiting area up to date.",
+              "**Watching the status board.** The waiting room has a TV that tracks and notifies families of their patient’s __surgery status__. I made sure it stayed updated and kept track of it.",
+              "**Calling the PACUs.** I phoned the Post-Anesthesia Care Units for updates, then passed them on to families.",
+              "**Answering questions.** From where the blood lab is to where to park, I was the person families asked first.",
+              "**Being a hospital helper.** I handed out hospital guides to anyone who needed one and tried to be __good morale__ in the waiting room and around the hospital.",
             ] },
           ],
         },
         {
-          h: "What I learned",
+          h: "What I took away",
           body: [
-            "This was my first time inside a hospital as something other than a patient or visitor. It showed me how much coordination happens around every procedure, and how much a calm, clear update means to a family that’s waiting.",
+            "Volunteering at Tufts wasn’t a technical job, but it taught me a great deal about my career and focus.",
+            { list: [
+              "I got a much better sense of __what a hospital is like to work in__, and decided that working inside a hospital wasn’t truly for me.",
+              "The __feeling I constantly got after helping people__ definitely was. I loved answering parking questions, updating families on their son or daughter’s surgery status, and just talking to learn about people’s pasts and situations.",
+              "It opened my eyes to the world of healthcare and __solidified my decision to go into chemical engineering with a focus on pharmaceuticals__.",
+            ] },
           ],
         },
       ],
