@@ -1205,12 +1205,16 @@ const CONTENT = {
     },
   ],
 
+  // Hobbies are a compact list on the home page (no detail pages).
+  // name:  hobby name
+  // stat:  { value, label } the small highlight on the right (optional)
+  // line:  one or two sentences (optional, leave "" to show just the name)
+  // link:  { label, url } optional small link (e.g. a Beli profile)
   hobbies: [
-    { id: "basketball", tagline: "Hobby", title: "Basketball", image: "", blurb: "Recreationally with friends." },
-    { id: "weightlifting", tagline: "Hobby", title: "Weightlifting", image: "", blurb: "5 years. Love coaching my peers." },
-    { id: "climbing", tagline: "Hobby", title: "Rock Climbing", image: "", blurb: "Relatively new. Best climb is a V4." },
-    { id: "skiing", tagline: "Hobby", title: "Skiing", image: "", blurb: "Every winter, still trying to get my first black diamond." },
-    { id: "piano", tagline: "Hobby", title: "Piano", image: "", blurb: "Returning after 2 years, playing songs I enjoy." },
-    { id: "food", tagline: "Hobby · on Beli", title: "Food Blogging", image: "", blurb: "Ranked over 90 restaurants and top 5% in Copenhagen on Beli." },
+    { name: "Weightlifting", stat: { value: "5 yrs", label: "of lifting" }, line: "Five years in, and the part I love most is coaching my peers." },
+    { name: "Rock climbing", stat: { value: "V4", label: "best climb" }, line: "Still relatively new to it, with a V4 as my best climb so far." },
+    { name: "Food: baking and Beli", stat: { value: "90+", label: "restaurants ranked" }, line: "I’ve ranked over 90 restaurants on Beli, and I’m in the top 5% of reviewers in Copenhagen. I also bake." },
+    { name: "Running", line: "" },
+    { name: "Piano", stat: { value: "2 yrs", label: "away, now back" }, line: "Back at it after two years, playing songs I actually enjoy." },
   ],
 };

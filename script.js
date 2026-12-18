@@ -30,6 +30,41 @@ document.querySelectorAll("[data-list]").forEach((grid) => {
   });
 });
 
+// ---------- Hobbies: a compact list, no detail pages ----------
+const hobbyList = document.getElementById("hobby-list");
+if (hobbyList) {
+  (CONTENT.hobbies || []).forEach((h) => {
+    const li = document.createElement("li");
+    li.className = "hobby reveal";
+    const main = document.createElement("div");
+    main.className = "hobby-main";
+    const name = document.createElement("h3");
+    name.textContent = h.name;
+    main.appendChild(name);
+    if (h.line) {
+      const p = document.createElement("p");
+      p.textContent = h.line;
+      main.appendChild(p);
+    }
+    if (h.link) {
+      const a = document.createElement("a");
+      a.href = h.link.url; a.target = "_blank"; a.rel = "noopener";
+      a.textContent = h.link.label + " ↗";
+      main.appendChild(a);
+    }
+    li.appendChild(main);
+    if (h.stat) {
+      const st = document.createElement("div");
+      st.className = "hobby-stat";
+      const v = document.createElement("strong"); v.textContent = h.stat.value;
+      const l = document.createElement("span"); l.textContent = h.stat.label;
+      st.append(v, l);
+      li.appendChild(st);
+    }
+    hobbyList.appendChild(li);
+  });
+}
+
 const yearEl = document.getElementById("year");
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 
