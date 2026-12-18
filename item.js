@@ -105,9 +105,10 @@
         b.list.forEach((li) => ul.appendChild(rich("li", li)));
         sec.appendChild(ul);
       } else if (b.table) {
-        // { table: { caption, head: [...], rows: [[...], ...], note } }
+        // { table: { caption, head: [...], rows: [[...], ...], note, wrap } }
+        // wrap: true for tables of sentences (text wraps, left-aligned)
         const t = b.table;
-        const fig = el("figure", "data-table");
+        const fig = el("figure", t.wrap ? "data-table wrap" : "data-table");
         const scroll = el("div", "table-scroll");
         const table = el("table");
         if (t.head) {

@@ -386,6 +386,7 @@ dialog[open] { animation: rise .3s ease; }
 .data-table thead th { background: var(--tea); font-weight: 600; font-size: 12px; letter-spacing: .03em; color: var(--ink); }
 .data-table tbody tr:last-child > * { border-bottom: 0; }
 .data-table tbody th { font-weight: 500; }
+.data-table.wrap th, .data-table.wrap td { white-space: normal; text-align: left; vertical-align: top; }
 .data-table .table-note { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
 .inline-fig { margin: 22px 0 30px; }
 .inline-fig .fig-img img { display: block; width: 100%; border-radius: 6px; border: 1px solid var(--tea-mid); background: #fff; }

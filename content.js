@@ -255,6 +255,7 @@ const CONTENT = {
             "Phase 2 had one goal: __get reliable, consistent release data__ by fixing the biggest Phase 1 errors, then use it to size a real serving. We kept the same 2% alginate formula so the two phases could be compared.",
             { table: {
               caption: "What changed between phases",
+              wrap: true,
               head: ["Problem in Phase 1", "Change in Phase 2"],
               rows: [
                 ["Beads started curing at different times while dripping", "A syringe pump drips the beads, and we __pull beads out of the stream every 30 seconds__"],
@@ -351,6 +352,7 @@ const CONTENT = {
             "The global water enhancement market is about __$4.25 billion in 2026__ and projected to reach $6.65 billion by 2031. We targeted three groups: __people who skip plain water__, __active students and athletes__ who want to adjust flavor and electrolytes, and __supplement users__ who want fewer pills.",
             { table: {
               caption: "Competitors",
+              wrap: true,
               head: ["Product", "Price per serving", "What the buyer gets"],
               rowHead: true,
               rows: [
