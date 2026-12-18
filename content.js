@@ -1236,10 +1236,10 @@ const CONTENT = {
       body: [
         "I’ve been weightlifting for over 5 years now. I started in the fall of 2021 when I was in eighth grade. Besides the obvious health improvements, it’s been a gateway to finding myself physically, and it’s something I’ll always enjoy. Regardless of the time or mood, it’s been a safe haven for me. I love seeing myself get stronger, lose fat, achieve my dream physique, and maintain solid health. I started at 180 lbs, and now I am 150 lbs, benching 245 lbs and squatting 335 lbs as of December 2026. I owe a lot of my health, work ethic, and even friends to this sport, and I’ll *always* continue weightlifting.",
         { title: "Squat and bench progress", videos: [
-          { src: "images/lift-squat-195x4.mp4", poster: "images/lift-squat-195x4-poster.jpg", caption: "My earliest squat: 195 lbs for 4 reps, 2024" },
-          { src: "images/lift-squat-325x2.mp4", poster: "images/lift-squat-325x2-poster.jpg", caption: "325 lbs for 2 reps" },
+          { src: "images/lift-squat-195x4.mp4", poster: "images/lift-squat-195x4-poster.jpg", caption: "My earliest squat: 195 lbs for 4 reps, 2023" },
+          { src: "images/lift-squat-325x2.mp4", poster: "images/lift-squat-325x2-poster.jpg", caption: "325 lbs for 2 reps, 2025" },
           { src: "images/lift-squat-305x4.mp4", poster: "images/lift-squat-305x4-poster.jpg", caption: "My best squat: 305 lbs for 4 reps, 2026" },
-          { src: "images/lift-bench-245.mp4", poster: "images/lift-bench-245-poster.jpg", caption: "245 lbs bench PR" },
+          { src: "images/lift-bench-245.mp4", poster: "images/lift-bench-245-poster.jpg", caption: "245 lbs bench PR, 2025" },
         ] },
         "Besides just lifting, I also love coaching my peers. Many of my high school friends always tell me that they want to start lifting, so I welcome them with open arms. One of my friends, Eric, has seen a lot of progress. I hoped to help him avoid the common mistakes with form, training, etc. He’s seen incredible growth on his journey: he started at 110 lbs and is now almost 140 lbs. He’s also gotten much stronger in a relatively short time.",
         "I honestly could say that weightlifting was one of the best, if not the best, decisions of my life. It has changed the way I see health, helped me build discipline and mental fortitude, and introduced me to countless friends and a lifelong hobby. Thank you to Will, who first brought me into the gym.",
@@ -1261,7 +1261,7 @@ const CONTENT = {
           { src: "images/food-issei.jpg", caption: "Issei, Copenhagen" },
           { src: "images/food-scoop-n-scootery.jpg", caption: "Scoop N Scootery" },
           { src: "images/food-levain-cookie.jpg", caption: "Cookie, Levain" },
-          { src: "images/food-copenhagen.jpg", caption: "Domodor, Copenhagen" },
+          { src: "images/food-copenhagen.jpg", caption: "Domoda (peanut stew), Copenhagen" },
         ] },
         "Food used to be something I feared because I was overweight, but now it’s something I always look forward to. From a good bite with my friends to a healthy, focused meal, I just enjoy eating. Maybe it’s the flavors that never get old. Happily, I always find myself looking through my food-filled camera roll and smiling. Hopefully it’ll stay that way.",
       ],
